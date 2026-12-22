@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only what the bubble needs: focus, selection and window changes to know when a text field is
+  focused, and window content to read that field and put text into it. Screenshots only for
+  "Ask about the screen", one per request from the bubble's menu (canTakeScreenshot). No
+  gestures, no key filtering. Not flagged as an accessibility tool: Undertone is a dictation app
+  (Play policy).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:accessibilityEventTypes="typeViewFocused|typeViewTextSelectionChanged|typeWindowStateChanged|typeWindowsChanged"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagRetrieveInteractiveWindows"
+  android:canRetrieveWindowContent="true"
+  android:canTakeScreenshot="true"
+  android:notificationTimeout="80"
+  android:isAccessibilityTool="false"
+  android:description="@string/undertone_a11y_description"
+  android:summary="@string/undertone_a11y_summary" />

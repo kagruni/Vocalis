@@ -1,0 +1,7 @@
+{
+  "name": "undertone-a11y",
+  "version": "0.1.0",
+  "description": "Android dictation bubble for Undertone: an accessibility service that shows a mic over focused text fields, records, and inserts the cleaned-up text.",
+  "private": true,
+  "main": "index.ts"
+}

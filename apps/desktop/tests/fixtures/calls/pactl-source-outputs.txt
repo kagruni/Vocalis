@@ -1,0 +1,83 @@
+Source Output #1
+	Driver: protocol-native.c
+	Owner Module: 0
+	Client: 6
+	Source: 1
+	Sample Specification: s16le 2ch 44100Hz
+	Channel Map: front-left,front-right
+	Format: pcm, format.sample_format = "\"s16le\""  format.rate = "44100"  format.channels = "2"  format.channel_map = "\"front-left,front-right\""
+	Corked: no
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	        balance 0.00
+	Buffer Latency: 1484625 usec
+	Source Latency: 1876580 usec
+	Resample method: n/a
+	Properties:
+		application.process.binary = "zoom"
+		application.name = "Zoom"
+		media.format = "WAV (Microsoft)"
+		media.name = "/dev/null"
+		native-protocol.peer = "UNIX socket client"
+		native-protocol.version = "35"
+		application.process.id = "3162290"
+		application.process.user = "sam"
+		application.process.host = "workstation"
+		application.language = "C.UTF-8"
+		application.process.machine_id = "0123456789abcdef0123456789abcdef"
+
+Source Output #2
+	Driver: protocol-native.c
+	Owner Module: 0
+	Client: 5
+	Source: 1
+	Sample Specification: s16le 2ch 44100Hz
+	Channel Map: front-left,front-right
+	Format: pcm, format.sample_format = "\"s16le\""  format.rate = "44100"  format.channels = "2"  format.channel_map = "\"front-left,front-right\""
+	Corked: no
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	        balance 0.00
+	Buffer Latency: 1484625 usec
+	Source Latency: 1876654 usec
+	Resample method: n/a
+	Properties:
+		application.process.binary = "chrome"
+		application.name = "Google Chrome"
+		media.format = "WAV (Microsoft)"
+		media.name = "/dev/null"
+		native-protocol.peer = "UNIX socket client"
+		native-protocol.version = "35"
+		application.process.id = "3162291"
+		application.process.user = "sam"
+		application.process.host = "workstation"
+		application.language = "C.UTF-8"
+		application.process.machine_id = "0123456789abcdef0123456789abcdef"
+
+Source Output #3
+	Driver: protocol-native.c
+	Owner Module: 0
+	Client: 7
+	Source: 1
+	Sample Specification: s16le 2ch 44100Hz
+	Channel Map: front-left,front-right
+	Format: pcm, format.sample_format = "\"s16le\""  format.rate = "44100"  format.channels = "2"  format.channel_map = "\"front-left,front-right\""
+	Corked: no
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	        balance 0.00
+	Buffer Latency: 1484625 usec
+	Source Latency: 1876677 usec
+	Resample method: n/a
+	Properties:
+		application.process.binary = "vocalis"
+		application.name = "Vocalis"
+		media.format = "WAV (Microsoft)"
+		media.name = "/dev/null"
+		native-protocol.peer = "UNIX socket client"
+		native-protocol.version = "35"
+		application.process.id = "3162292"
+		application.process.user = "sam"
+		application.process.host = "workstation"
+		application.language = "C.UTF-8"
+		application.process.machine_id = "0123456789abcdef0123456789abcdef"

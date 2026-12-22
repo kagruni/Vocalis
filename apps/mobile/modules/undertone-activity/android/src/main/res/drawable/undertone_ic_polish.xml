@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sparkle: Polish clipboard (app shortcut). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="20dp"
+  android:height="20dp"
+  android:viewportWidth="24"
+  android:viewportHeight="24">
+  <path
+    android:fillColor="#FFFFFFFF"
+    android:pathData="M10,2l1.9,5.1L17,9l-5.1,1.9L10,16l-1.9,-5.1L3,9l5.1,-1.9zM18,13l0.95,2.55L21.5,16.5l-2.55,0.95L18,20l-0.95,-2.55L14.5,16.5l2.55,-0.95z" />
+</vector>

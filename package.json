@@ -1,0 +1,38 @@
+{
+  "name": "vocalis-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/desktop --",
+    "build": "npm run build -w apps/desktop --",
+    "start": "npm run start -w apps/desktop --",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "npm run smoke -w apps/desktop --",
+    "icons": "node brand/make-brand.mjs && npm run icons -w apps/desktop --",
+    "build:helper": "npm run build:helper -w apps/desktop --",
+    "build:helper:universal": "npm run build:helper:universal -w apps/desktop --",
+    "build:helper:release": "npm run build:helper:release -w apps/desktop --",
+    "dist:mac": "npm run dist:mac -w apps/desktop --",
+    "dist:dir": "npm run dist:dir -w apps/desktop --"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.4"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "uiohook-napi@1.5.5": true
+  }
+}

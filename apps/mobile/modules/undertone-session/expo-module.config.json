@@ -1,0 +1,7 @@
+{
+  "platforms": ["apple"],
+  "apple": {
+    "modules": ["UndertoneSessionModule"],
+    "appDelegateSubscribers": ["UndertoneSessionAppDelegate"]
+  }
+}

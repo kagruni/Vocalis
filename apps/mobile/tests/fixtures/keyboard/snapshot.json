@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "writtenAt": 1764600000000,
+  "userName": "Sam Example",
+  "language": "en",
+  "translateTo": null,
+  "trailingSpace": false,
+  "styles": {
+    "personal": "casual",
+    "work": "casual",
+    "email": "formal",
+    "other": "formal"
+  },
+  "preferences": [
+    {
+      "id": "p1",
+      "text": "Never use exclamation marks",
+      "scope": {}
+    }
+  ],
+  "transcription": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "gpt-transcribe"
+  },
+  "cleanup": {
+    "enabled": true,
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "baseUrl": "https://api.openai.com/v1"
+  },
+  "history": {
+    "enabled": false
+  },
+  "dictionary": [
+    {
+      "id": "w1",
+      "phrase": "Undertone",
+      "replaceWith": null,
+      "createdAt": 1
+    },
+    {
+      "id": "w2",
+      "phrase": "under tone",
+      "replaceWith": "Undertone",
+      "createdAt": 2
+    }
+  ],
+  "snippets": [
+    {
+      "id": "s1",
+      "trigger": "my address",
+      "expansion": "1 Example Street",
+      "createdAt": 3
+    }
+  ],
+  "keyboard": {
+    "engine": "session",
+    "sessionMinutes": 60,
+    "sounds": true,
+    "haptics": true,
+    "defaultCategory": "work",
+    "autoCapitalize": true,
+    "doubleSpacePeriod": true
+  },
+  "polish": {
+    "prompts": [
+      {
+        "id": "polish",
+        "name": "Polish",
+        "instruction": "Improve clarity and flow and fix grammar, spelling and punctuation. Keep the meaning, the tone and roughly the length."
+      },
+      {
+        "id": "concise",
+        "name": "Make concise",
+        "instruction": "Say the same thing in fewer words. Cut repetition and filler, keep every fact and request."
+      },
+      {
+        "id": "professional",
+        "name": "More professional",
+        "instruction": "Rewrite in a clear, courteous, professional tone without becoming stiff or longer than necessary."
+      },
+      {
+        "id": "my-voice",
+        "name": "My voice",
+        "instruction": "Rewrite this so it sounds like I wrote it myself, following the description of my writing voice. Keep what it says.",
+        "builtin": "voice"
+      }
+    ]
+  },
+  "voice": {
+    "profile": "",
+    "applyToDictation": false,
+    "samples": []
+  },
+  "engines": {
+    "inKeyboardAllowed": false
+  }
+}

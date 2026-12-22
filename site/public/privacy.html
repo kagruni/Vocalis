@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c1b19">
+    <title>Vocalis privacy on iPhone, iPad and Android</title>
+    <link rel="icon" href="/assets/mark-single.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=4">
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Vocalis home"><img src="/assets/logo-dark.svg" alt="Vocalis"></a>
+      <a class="button button-small button-light" href="/support.html">Get support</a>
+    </header>
+    <main class="flip"><div class="guide shell">
+      <p class="kicker">iPhone, iPad and Android · 16 December 2026</p>
+      <h1>Mobile privacy policy</h1>
+      <p>GOLDEN SOUL UG (haftungsbeschränkt) publishes Vocalis. The app works without a Vocalis account. We do not operate a server to receive your recordings or writing. The app has no advertising, analytics or cross-app tracking.</p>
+      <h2>What your providers receive</h2>
+      <p>Vocalis uses the speech and language services you configure. Requests go directly from your device to those services using your API keys when required. Providers can see your network address and request data. They may charge for requests or keep data under their own terms, account settings and retention policies. Check these before using sensitive information.</p>
+      <ul>
+        <li><strong>Dictation and meetings.</strong> The speech service receives recorded or imported audio, language settings and relevant vocabulary. Live transcription can send audio as you speak. When you use OpenAI speaker identification, meeting audio also goes to OpenAI to distinguish voices. Get permission from everyone before recording.</li>
+        <li><strong>Writing and notes.</strong> Your language service can receive transcripts, text to edit or translate, questions, shared images, meeting notes and relevant context. Context may include text near the cursor, selected text, dictionary entries, your name, style preferences and writing samples. Optional calendar matching can include event titles and invitee names.</li>
+        <li><strong>Connection tests.</strong> Testing a provider sends a short sample request to that provider. A compatible endpoint can use the speech key for cleanup on the same origin.</li>
+      </ul>
+      <h2>Keyboard and microphone</h2>
+      <p>Vocalis does not log ordinary keystrokes. You can use the main app without enabling its keyboard.</p>
+      <p><strong>iPhone and iPad.</strong> Basic typing works without Full Access. Full Access lets the keyboard share settings, keys and dictation files with Vocalis and contact your providers. During a keyboard session you start in Vocalis, the microphone stays on, including while you use other apps. Audio between dictations is discarded. End the session in Vocalis or through its Live Activity when available. Optional speech recognition for live previews runs on the device.</p>
+      <p><strong>Android.</strong> When you dictate or edit with the keyboard, Vocalis can use the current app’s name or package identifier to select a writing style and send that context to your language provider. The keyboard skips surrounding text in fields marked for private input. Dictation and meeting recordings can use a microphone foreground service to keep recording until you stop. You can enable notifications for recording controls. The Google Play build does not use an accessibility service.</p>
+      <p>Optional calendar access helps match events to meetings or remind you to take notes. You can revoke permissions in your device settings. Text you copy may be available to other apps through the system clipboard.</p>
+      <h2>Storage and deletion</h2>
+      <p>Keys are stored in the iOS Keychain or in encrypted storage backed by the Android Keystore. Remove them under Models in Vocalis Settings. History, notes, meetings, settings and personalization are saved locally. Dictation history is kept by default until you delete it or choose a retention period. Disabling history deletes saved dictation text. Usage counts can remain. Delete individual meetings and notes separately.</p>
+      <p>Failed dictation recordings can remain for retries until success or deletion. Meeting audio is kept during processing. If speaker identification fails, it can remain for retry for up to seven days. Untranscribed audio can remain until you retry successfully, discard it or delete the meeting. Removing local data does not delete copies held by your providers or exported to other apps. Contact those providers about their copies.</p>
+      <h2>Privacy questions and requests</h2>
+      <p>Email <a href="mailto:support@vocalisapp.io">support@vocalisapp.io</a> to ask about access, correction or deletion of information you have sent us. If you request support, we receive your email address and the information you include to handle your request. Please leave out private content and API keys. For setup and permission controls, see <a href="/support.html">Vocalis support</a>.</p>
+    </div></main>
+    <footer class="footer shell"><p>GOLDEN SOUL UG (haftungsbeschränkt)</p><a href="/support.html">Mobile support</a></footer>
+  </body>
+</html>

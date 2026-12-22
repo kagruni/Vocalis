@@ -1,0 +1,525 @@
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+/* The pill is always dark: it floats over other apps, not over this app's own surfaces. */
+.stage {
+  --pill: #1c1b19;
+  --pill-ink: #f6f5f2;
+  --pill-edge: rgb(255 255 255 / 14%);
+  --pill-accent: #f08a54;
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-bottom: 6px;
+  transition: opacity 160ms ease;
+}
+
+.stage.mode-command {
+  --pill-accent: #58c2b5;
+}
+
+.stage.is-hidden {
+  opacity: 0;
+}
+
+/* Hidden at once while a desktop switch settles; fades back in (the .stage transition) after. */
+.stage.is-switching {
+  opacity: 0;
+  transition: none;
+}
+
+.dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Shown for as long as a meeting is being recorded or written up. */
+.meeting-chip {
+  position: absolute;
+  right: calc(100% + 8px);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--pill);
+  border: 1px solid var(--pill-edge);
+  color: var(--pill-ink);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
+}
+
+.meeting-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0857d;
+}
+
+.meeting-recording .meeting-dot {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.meeting-processing .meeting-dot,
+.meeting-starting .meeting-dot {
+  background: #e0b040;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.capsule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 40px;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--pill);
+  border: 1px solid var(--pill-edge);
+  color: var(--pill-ink);
+  cursor: grab;
+  opacity: 0.55;
+  transition:
+    width 180ms cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 180ms cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 160ms ease;
+}
+
+.capsule:active,
+.capsule button:active {
+  cursor: grabbing;
+}
+
+.phase-initializing .capsule,
+.phase-processing .capsule,
+.phase-error .capsule {
+  inline-size: 45px;
+  block-size: 22px;
+  opacity: 1;
+}
+
+/* Recording: discard (✕) on the left, the level meter, finish (✓) on the right. */
+.phase-listening .capsule {
+  inline-size: 98px;
+  block-size: 22px;
+  gap: 5px;
+  justify-content: space-between;
+  padding-inline: 3px;
+  opacity: 1;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 28%);
+}
+
+.phase-listening.mode-command .capsule {
+  inline-size: 150px;
+}
+
+.phase-listening .meter {
+  gap: 2.5px;
+  height: 12px;
+}
+
+.phase-listening .bar {
+  width: 2.5px;
+  border-radius: 1px;
+}
+
+.phase-listening .tag {
+  font-size: 10px;
+}
+
+.phase-initializing .dots,
+.phase-processing .dots {
+  gap: 4px;
+}
+
+.phase-initializing .dots span,
+.phase-processing .dots span {
+  width: 4px;
+  height: 4px;
+}
+
+.phase-error .glyph {
+  font-size: 12px;
+}
+
+.rec-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: rise 140ms ease-out;
+}
+
+.rec-button svg {
+  /* Even, like the 18px button, so the icon sits on whole pixels: 3px from every edge. */
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.rec-cancel {
+  background: color-mix(in srgb, var(--pill-ink) 16%, transparent);
+  color: color-mix(in srgb, var(--pill-ink) 80%, transparent);
+}
+
+.rec-cancel:hover {
+  background: color-mix(in srgb, var(--pill-ink) 26%, transparent);
+  color: var(--pill-ink);
+}
+
+.rec-finish {
+  background: var(--pill-ink);
+  color: var(--pill);
+}
+
+.rec-finish:hover {
+  background: #fff;
+}
+
+.phase-error .capsule {
+  border-color: #f0857d;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+
+.bar {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--pill-accent);
+  transform: scaleY(0.14);
+  will-change: transform;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--pill-accent);
+}
+
+.glyph {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f0857d;
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pill-ink);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.phase-initializing .dots span {
+  opacity: 0.45;
+  animation-duration: 1.4s;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.toast {
+  max-width: 420px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--pill);
+  border: 1px solid var(--pill-edge);
+  color: var(--pill-ink);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
+  animation: rise 160ms ease-out;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.toast-hint {
+  opacity: 0.88;
+}
+
+/* A confirmation with one action, e.g. a rule saved by voice with Undo. */
+.toast.toast-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  text-align: left;
+}
+
+.toast-check {
+  color: var(--pill-accent);
+  font-weight: 700;
+}
+
+.toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-button {
+  flex: none;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--pill-ink) 14%, transparent);
+  color: var(--pill-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast-button:hover {
+  background: color-mix(in srgb, var(--pill-ink) 22%, transparent);
+}
+
+.toast-error {
+  border-color: #f0857d;
+}
+
+/* "Ending notes in 12 s · Keep recording": held while the pointer is on it. */
+.toast.toast-countdown {
+  gap: 10px;
+  padding: 6px 6px 6px 8px;
+}
+
+.countdown-ring {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #f0857d;
+  color: var(--pill-ink);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.toast-countdown.is-paused .countdown-ring {
+  border-color: color-mix(in srgb, var(--pill-ink) 40%, transparent);
+}
+
+.toast-countdown .toast-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.countdown-title {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-detail {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--pill-ink) 62%, transparent);
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule,
+  .stage {
+    transition: none;
+  }
+  .dots span,
+  .toast {
+    animation: none;
+  }
+}
+
+/*
+ * At rest, with the pointer nearby: the capsule opens into a row of round buttons (dictate,
+ * meeting notes and, when on, copied links), with the pointed-at one named above it.
+ */
+.capsule {
+  position: relative;
+}
+
+.stage.is-hovered .capsule {
+  /* 28px buttons, 2px gaps, 3px padding and a 1px border on each side. */
+  inline-size: calc(var(--buttons, 2) * 30px + 6px);
+  block-size: 36px;
+  gap: 2px;
+  padding-inline: 3px;
+  opacity: 1;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
+}
+
+.pill-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pill-ink);
+  cursor: pointer;
+  animation: rise 140ms ease-out;
+}
+
+.pill-button:hover {
+  background: color-mix(in srgb, var(--pill-ink) 14%, transparent);
+  color: var(--pill-accent);
+}
+
+.pill-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* A meeting is being recorded: the record button turns into a filled red dot. */
+.pill-button.is-recording,
+.pill-button.is-recording:hover {
+  color: #f0857d;
+}
+
+.pill-button.is-recording svg circle:first-child {
+  fill: currentColor;
+  fill-opacity: 0.25;
+}
+
+.pill-button.is-recording svg circle:last-child {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.pill-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--pill);
+  border: 1px solid var(--pill-edge);
+  color: var(--pill-ink);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-button,
+  .pill-button,
+  .pill-button.is-recording svg circle:last-child {
+    animation: none;
+  }
+}
+
+/* Turn the capsule along the side while keeping controls and messages upright. */
+.stage:is(.edge-left, .edge-right) {
+  flex-direction: row;
+  padding: 0 6px;
+}
+
+.stage.edge-left {
+  flex-direction: row-reverse;
+}
+
+.stage:not(.edge-bottom) .capsule {
+  writing-mode: vertical-rl;
+}
+
+.capsule:active {
+  transition: none;
+}
+
+.stage:not(.edge-bottom) :is(button, .pill-label, .glyph, .meter) {
+  writing-mode: horizontal-tb;
+}
+
+.stage:not(.edge-bottom) .meter {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.stage:not(.edge-bottom) .pill-label {
+  bottom: 50%;
+  left: auto;
+  right: calc(100% + 6px);
+  transform: translateY(50%);
+}
+
+.edge-left .capsule .pill-label {
+  left: calc(100% + 6px);
+  right: auto;
+}
+
+.stage:not(.edge-bottom) .meeting-chip {
+  right: calc(100% + 8px);
+  bottom: calc(50% + 46px);
+}
+
+.stage.edge-left .meeting-chip {
+  left: calc(100% + 8px);
+  right: auto;
+}

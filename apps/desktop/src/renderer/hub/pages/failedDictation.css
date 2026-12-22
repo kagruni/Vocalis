@@ -1,0 +1,42 @@
+/* A history entry whose recording could not be transcribed (FailedDictation.tsx). */
+
+.failed-dictation {
+  margin-top: 2px;
+}
+
+.failed-reason {
+  font-size: 13px;
+  color: var(--bad);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.failed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.failed-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.failed-kept {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.recovered-text {
+  display: block;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

@@ -1,0 +1,12 @@
+<resources>
+  <string name="undertone_meeting_channel">Meeting recording</string>
+  <string name="undertone_meeting_channel_description">Shown while Undertone records a meeting, with a Stop button.</string>
+  <string name="undertone_meeting_title">Meeting notes</string>
+  <string name="undertone_meeting_recording">Recording · taking notes</string>
+  <string name="undertone_meeting_paused">Paused: %1$s</string>
+  <string name="undertone_meeting_stop">Stop</string>
+  <string name="undertone_reminder_channel">Meeting reminders</string>
+  <string name="undertone_reminder_channel_description">A reminder when an in-person meeting on your calendar starts.</string>
+  <string name="undertone_reminder_title">Take notes?</string>
+  <string name="undertone_reminder_text">%1$s is starting. Tap to record it with Undertone.</string>
+</resources>

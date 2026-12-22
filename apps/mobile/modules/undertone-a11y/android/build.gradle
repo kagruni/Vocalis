@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.undertone.a11y'
+version = '0.1.0'
+
+android {
+  namespace "com.undertone.a11y"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+dependencies {
+  // PcmRecorder: the same 16 kHz capture the app uses for in-app dictation.
+  implementation project(':undertone-audio')
+  // Headless JS tasks: the React host and HeadlessJsTaskContext (DictationBridge).
+  implementation 'com.facebook.react:react-android'
+  testImplementation 'junit:junit:4.13.2'
+}

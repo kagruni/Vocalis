@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.undertone.a11y.UndertoneA11yModule"]
+  }
+}

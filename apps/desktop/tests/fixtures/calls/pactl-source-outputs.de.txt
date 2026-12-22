@@ -1,0 +1,29 @@
+Quellausgabe #7
+	Treiber: PipeWire
+	Besitzermodul: n/v
+	Client: 54
+	Quelle: 48
+	Abtastwert-Angabe: float32le 1ch 48000Hz
+	Kanalzuordnung: mono
+	Format: pcm, format.sample_format = "\"float32le\""  format.rate = "48000"  format.channels = "1"  format.channel_map = "\"mono\""
+	Pausiert: nein
+	Stumm: nein
+	Lautstärke: mono: 65536 / 100% / 0,00 dB
+	        Verteilung 0,00
+	Pufferlatenz: 0 usec
+	Quellenlatenz: 0 usec
+	Resample-Methode: PipeWire
+	Eigenschaften:
+		client.api = "pipewire-pulse"
+		application.name = "Microsoft Teams"
+		application.process.id = "48211"
+		application.process.binary = "teams-for-linux"
+		media.name = "RecordStream"
+
+Quellausgabe #9
+	Treiber: PipeWire
+	Eigenschaften:
+		application.name = "Firefox"
+		application.process.id = "3310"
+		application.process.binary = "firefox"
+		media.name = "AudioCallbackDriver"

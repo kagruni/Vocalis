@@ -1,0 +1,7 @@
+{
+  "name": "undertone-session",
+  "version": "0.1.0",
+  "description": "Engine B of the Undertone iOS keyboard: a background audio session in the app that records for the keyboard.",
+  "private": true,
+  "main": "index.ts"
+}

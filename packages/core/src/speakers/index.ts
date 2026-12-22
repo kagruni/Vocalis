@@ -1,0 +1,77 @@
+// Speaker identification: separating the other side of a meeting into voices, naming them, and
+// correcting the result. Platform-free; the desktop app supplies files, clips and requests.
+export {
+  DIARIZE_MODEL,
+  DIARIZE_REQUEST_TIMEOUT_MS,
+  DIARIZE_SHUTDOWN_AT,
+  DiarizeEventParser,
+  MAX_DIARIZE_DURATION_MS,
+  MAX_DIARIZE_UPLOAD_BYTES,
+  MAX_KNOWN_SPEAKERS,
+  REFERENCE_MAX_MS,
+  REFERENCE_MIN_MS,
+  diarize,
+  diarizeFields,
+  parseDiarizedJson,
+  utf8Decode,
+  wavDataUrl,
+  wavDurationMs,
+  type DiarizeRequest,
+  type DiarizedSegment,
+  type KnownSpeaker,
+} from './diarize'
+export {
+  CLIP_TARGET_MS,
+  LISTEN_CLIP_MS,
+  SPOOL_PIECE_MS,
+  pickClipWindow,
+  planRequestParts,
+  separateParts,
+  separatorAvailability,
+  usableReference,
+  voiceName,
+  type RememberedVoice,
+  type RequestPart,
+  type SeparatedSegment,
+  type SeparatedVoice,
+  type SeparationMethod,
+  type SeparationResult,
+  type SeparatorAvailability,
+  type SeparatorUnavailableReason,
+  type Span,
+  type SpeakerSeparator,
+} from './separation'
+export { pcmPieces, separatePcm, type PcmAudioSource, type PcmSeparationInput } from './pcmSeparator'
+export {
+  LIVE_NAME_SHARE,
+  OBSERVATION_STALE_MS,
+  SPEAKER_POLL_MS,
+  cleanObservedName,
+  liveNameFor,
+  nameSpans,
+  overlapMs,
+  parseSpeakerReport,
+  voteLiveNames,
+  type SpeakerObservation,
+  type SpeakerReport,
+} from './observations'
+export { SPEAKER_WATCH_RULES, isSelfMarker, mergeWatchRules, stripSelfMarker, watchRuleFor, type SpeakerWatchRule } from './watchRules'
+export {
+  applySuggestions,
+  buildSpeakerSuggestionPrompt,
+  nameVoices,
+  parseSpeakerSuggestions,
+  type SuggestionLine,
+  type VoiceName,
+} from './naming'
+export {
+  changedNames,
+  notesNamesOf,
+  renameInText,
+  replacedLines,
+  speakerSpans,
+  splitRun,
+  talkTimes,
+  translationLanguages,
+  type NotesNames,
+} from './edits'

@@ -1,0 +1,11 @@
+{
+  // Type-checks the core bundle against the core's own narrow globals: nothing from Node, the DOM
+  // or React Native may be reachable from code that runs in the keyboard's JavaScriptCore context.
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["./*.ts", "../../../packages/core/src/globals.d.ts"]
+}

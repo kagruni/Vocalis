@@ -1,0 +1,33 @@
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
+    Value    REG_SZ    Allow
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe
+    Value    REG_SZ    Allow
+    LastUsedTimeStart    REG_QWORD    0x1db0e3f6c7a1b2c
+    LastUsedTimeStop    REG_QWORD    0x1db0e3f7d1c2a3e
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\MSTeams_8wekyb3d8bbwe
+    Value    REG_SZ    Allow
+    LastUsedTimeStart    REG_QWORD    0x1db44a1b2c3d4e5
+    LastUsedTimeStop    REG_QWORD    0x0
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Program Files#Google#Chrome#Application#chrome.exe
+    LastUsedTimeStart    REG_QWORD    0x1db44a0f9e8d7c6
+    LastUsedTimeStop    REG_QWORD    0x0
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Users#sam#AppData#Roaming#Zoom#bin#Zoom.exe
+    LastUsedTimeStart    REG_QWORD    0x1db44a1b2c00000
+    LastUsedTimeStop    REG_QWORD    0x1db44a1c3d00000
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Users#sam#AppData#Local#Programs#Vocalis#Vocalis.exe
+    LastUsedTimeStart    REG_QWORD    0x1db44a1b2c3d4e6
+    LastUsedTimeStop    REG_QWORD    0x0
+
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone\NonPackaged\C:#Tools#never-used.exe
+    LastUsedTimeStart    REG_QWORD    0x0
+    LastUsedTimeStop    REG_QWORD    0x0
+
+End of search: 14 match(es) found.

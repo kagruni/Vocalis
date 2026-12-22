@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.undertone.meeting'
+version = '0.1.0'
+
+android {
+  namespace "com.undertone.meeting"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+dependencies {
+  // The keep-alive headless task that holds JavaScript timers running while the app is in the
+  // background during a meeting (HeadlessJsTaskContext).
+  implementation 'com.facebook.react:react-android'
+  // JVM tests of the part files, pauses and reminders: ./gradlew :undertone-meeting:testDebugUnitTest
+  testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,5 @@
+0x02a00003  0 4121   workstation Meet – abc-defg-hij - Google Chrome
+0x02c00007  0 5530   workstation Terminal
+0x03000004 -1 1205   workstation Desktop
+0x03200002  0 0      N/A 
+0x03400009  1 6012   workstation Zoom Meeting

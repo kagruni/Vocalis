@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Only the language itself. Web-standard globals that the core may use are declared, and
+    // nothing more, in src/globals.d.ts, so reaching for a Node, DOM or React Native API fails
+    // to compile.
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/**/*"]
+}

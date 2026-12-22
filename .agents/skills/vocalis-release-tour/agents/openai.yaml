@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vocalis Release Tour"
+  short_description: "Prepare the Vocalis desktop update tour and release notes"
+  default_prompt: "Use $vocalis-release-tour to prepare and test the next Vocalis desktop announcement against the release candidate."

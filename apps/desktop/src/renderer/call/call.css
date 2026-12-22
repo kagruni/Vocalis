@@ -1,0 +1,170 @@
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+#root {
+  padding: 10px;
+}
+
+/* A floating card in the corner, following the system's light or dark look like the link picker. */
+.call-card {
+  --card-bg: #ffffff;
+  --card-edge: rgb(28 27 25 / 14%);
+  --card-button: rgb(28 27 25 / 7%);
+  --card-button-hover: rgb(28 27 25 / 12%);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-edge);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .call-card {
+    --card-bg: #1c1b19;
+    --card-edge: rgb(255 255 255 / 14%);
+    --card-button: rgb(255 255 255 / 9%);
+    --card-button-hover: rgb(255 255 255 / 16%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  }
+}
+
+.call-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.call-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: call-pulse 1.6s ease-in-out infinite;
+}
+
+.call-autoStart .call-dot {
+  animation: none;
+  background: var(--good);
+}
+
+@keyframes call-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.call-label {
+  flex: 1;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.call-close {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.call-close:hover {
+  background: var(--card-button);
+  color: var(--ink);
+}
+
+.call-title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-detail {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+
+.call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.call-actions button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--card-button);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.call-actions button:hover {
+  background: var(--card-button-hover);
+}
+
+.call-actions .call-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.call-actions .call-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.call-actions .call-quiet {
+  margin-left: auto;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+/* How long the card has left. */
+.call-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+}
+
+.call-timer span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.5;
+  transform-origin: left;
+  animation-name: call-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes call-timer {
+  from {
+    transform: scaleX(var(--from, 1));
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

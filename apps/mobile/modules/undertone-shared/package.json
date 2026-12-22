@@ -1,0 +1,7 @@
+{
+  "name": "undertone-shared",
+  "version": "0.1.0",
+  "description": "What the Undertone app shares with its iOS keyboard: the App Group container, Darwin notifications and the shared Keychain group.",
+  "private": true,
+  "main": "index.ts"
+}

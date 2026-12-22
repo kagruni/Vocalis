@@ -1,0 +1,234 @@
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+#root {
+  padding: 10px;
+}
+
+/* The same floating card as the answer window, but following the system's light or dark look,
+   since it is read and typed in rather than glanced at. */
+.picker {
+  --picker-bg: #ffffff;
+  --picker-edge: rgb(28 27 25 / 14%);
+  --picker-hover: rgb(28 27 25 / 6%);
+  --picker-selected: var(--accent-soft);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--picker-bg);
+  border: 1px solid var(--picker-edge);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .picker {
+    --picker-bg: #1c1b19;
+    --picker-edge: rgb(255 255 255 / 14%);
+    --picker-hover: rgb(255 255 255 / 6%);
+    --picker-selected: rgb(240 138 84 / 18%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  }
+}
+
+.picker-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 14px;
+  border-bottom: 1px solid var(--picker-edge);
+  -webkit-app-region: drag;
+}
+
+.picker-search-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ink-faint);
+}
+
+.picker-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+  -webkit-app-region: no-drag;
+}
+
+.picker-search input::placeholder {
+  color: var(--ink-faint);
+}
+
+.picker-close {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--picker-hover);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  -webkit-app-region: no-drag;
+}
+
+.picker-list {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 6px 8px;
+  overflow-y: auto;
+}
+
+.picker-list h2 {
+  margin: 8px 8px 4px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.picker-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+}
+
+.picker-item:hover {
+  background: var(--picker-hover);
+}
+
+.picker-item.is-selected {
+  background: var(--picker-selected);
+}
+
+.picker-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  background: hsl(var(--hue) 55% 92%);
+  color: hsl(var(--hue) 45% 32%);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+@media (prefers-color-scheme: dark) {
+  .picker-badge {
+    background: hsl(var(--hue) 35% 22%);
+    color: hsl(var(--hue) 60% 78%);
+  }
+}
+
+.picker-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-title,
+.picker-address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-title {
+  font-size: 13.5px;
+}
+
+.picker-address {
+  color: var(--ink-faint);
+  font-size: 11.5px;
+}
+
+.picker-pin {
+  flex: none;
+  color: var(--accent);
+  font-size: 8px;
+}
+
+.picker-actions {
+  display: none;
+  gap: 4px;
+  flex: none;
+}
+
+.picker-item.is-selected .picker-actions {
+  display: flex;
+}
+
+.picker-item.is-selected .picker-pin {
+  display: none;
+}
+
+.picker-actions button {
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--picker-hover);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
+.picker-actions button:hover {
+  background: var(--line-strong);
+  color: var(--ink);
+}
+
+.picker-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: 13px;
+}
+
+.picker-empty strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.picker-note {
+  margin: 6px 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12.5px;
+}
+
+.picker-keys {
+  display: flex;
+  gap: 14px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--picker-edge);
+  color: var(--ink-faint);
+  font-size: 11.5px;
+}
+
+.picker-keys kbd {
+  margin-right: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--picker-hover);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 11px;
+}

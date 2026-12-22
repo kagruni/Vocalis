@@ -1,0 +1,44 @@
+/* The Update button at the foot of the sidebar and the banner for a required update. */
+.update-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.update-button:hover {
+  filter: brightness(1.06);
+}
+
+.update-button.is-waiting {
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  font-weight: 500;
+  cursor: default;
+}
+
+.update-banner {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--warn-soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+}

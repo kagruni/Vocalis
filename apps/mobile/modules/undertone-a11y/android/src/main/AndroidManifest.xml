@@ -1,0 +1,52 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+
+  <!-- App names for the hide-in list and per-app styles: launcher apps only, not every package. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+
+  <application>
+    <!--
+      The dictation bubble. Declared here and removed from the app's manifest by
+      plugins/withUndertoneAndroid.js when the app is built with the bubble off.
+      It does nothing until the user has accepted the in-app disclosure.
+    -->
+    <service
+      android:name="com.undertone.a11y.UndertoneAccessibilityService"
+      android:exported="true"
+      android:label="@string/undertone_a11y_label"
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data
+        android:name="android.accessibilityservice"
+        android:resource="@xml/undertone_accessibility_service" />
+    </service>
+
+    <!-- Holds the microphone while a bubble or keyboard dictation records, with Stop and Cancel. -->
+    <service
+      android:name="com.undertone.a11y.DictationForegroundService"
+      android:exported="false"
+      android:foregroundServiceType="microphone" />
+
+    <!-- Microphone path 3: opens for an instant to start recording from the foreground, then closes. -->
+    <activity
+      android:name="com.undertone.a11y.CaptureTrampolineActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:noHistory="true"
+      android:taskAffinity="com.undertone.capture"
+      android:launchMode="singleInstance"
+      android:theme="@style/UndertoneTrampoline" />
+  </application>
+</manifest>

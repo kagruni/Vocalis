@@ -1,0 +1,80 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <application>
+    <!-- Quick Settings tiles: open Undertone to dictate, or at meeting notes. -->
+    <service
+      android:name="com.undertone.activity.DictateTileService"
+      android:exported="true"
+      android:icon="@drawable/undertone_ic_mic"
+      android:label="@string/undertone_tile_dictate"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+      <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+    </service>
+    <service
+      android:name="com.undertone.activity.MeetingTileService"
+      android:exported="true"
+      android:icon="@drawable/undertone_ic_meeting"
+      android:label="@string/undertone_tile_meeting"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+      <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+    </service>
+
+    <!-- Home-screen widget: last transcript, Dictate, Meeting notes. -->
+    <receiver
+      android:name="com.undertone.activity.UndertoneWidgetProvider"
+      android:exported="false"
+      android:label="@string/undertone_widget_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/undertone_widget_info" />
+    </receiver>
+
+    <!-- Opens the app at a deep link with a one-time launch token, for the tiles, the widget and
+         the app shortcuts. Not exported: other apps cannot start it. -->
+    <activity
+      android:name="com.undertone.activity.TrustedLaunchActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+    <!-- Share target. Not shown itself; the two aliases are what the share sheet lists. -->
+    <activity
+      android:name="com.undertone.activity.ShareReceiverActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:noHistory="true"
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity-alias
+      android:name="com.undertone.activity.SharePolish"
+      android:exported="true"
+      android:label="@string/undertone_share_polish"
+      android:targetActivity="com.undertone.activity.ShareReceiverActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name="com.undertone.activity.ShareAsk"
+      android:exported="true"
+      android:label="@string/undertone_share_ask"
+      android:targetActivity="com.undertone.activity.ShareReceiverActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/plain" />
+        <data android:mimeType="image/*" />
+      </intent-filter>
+    </activity-alias>
+  </application>
+</manifest>

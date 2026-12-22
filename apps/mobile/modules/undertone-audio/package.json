@@ -1,0 +1,7 @@
+{
+  "name": "undertone-audio",
+  "version": "0.1.0",
+  "description": "Microphone capture for Undertone: 16 kHz mono 16-bit PCM written to a file, with live levels and interruption events.",
+  "private": true,
+  "main": "index.ts"
+}

@@ -1,0 +1,126 @@
+name: CI
+run-name: "CI · ${{ github.event.pull_request.title || github.ref_name }}"
+
+# Every pull request is built and checked here, and again once it is merged into main. Nothing
+# in this workflow publishes anything: releases are started by hand, elsewhere. See
+# docs/releasing.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # macOS minutes cost far more than Linux ones, so the Mac jobs only run when their parts change.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-24.04
+    outputs:
+      desktop-mac: ${{ steps.filter.outputs.desktop-mac }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            desktop-mac:
+              - 'apps/desktop/**'
+              - 'packages/core/**'
+              - 'package.json'
+              - 'package-lock.json'
+              - '.github/workflows/ci.yml'
+
+
+  checks:
+    name: Typecheck and unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  smoke:
+    name: Desktop smoke test (Electron, Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install a virtual display and the libraries Electron and the key hook load
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xdotool libxtst6 libxkbcommon-x11-0 libnss3 libgbm1 libasound2t64
+      - run: npm ci
+      # Makes sure Electron's own binary is there, whatever the npm version does with install scripts.
+      - run: node node_modules/electron/install.js
+      - run: npm run smoke
+
+  desktop-mac:
+    name: Desktop macOS build (helper + unsigned app)
+    needs: changes
+    if: needs.changes.outputs.desktop-mac == 'true' || github.event_name != 'pull_request'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node node_modules/electron/install.js
+      - name: Compile the Swift helper for release packaging
+        run: npm run build:helper:release
+      - name: Package the app, unsigned
+        run: npm run dist:dir -w apps/desktop -- --arm64 --x64
+        env:
+          # A pull request build is never signed; signing happens only in the release workflow.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Check the bundle
+        run: |
+          apps=(apps/desktop/release/mac*/Vocalis.app)
+          test "${#apps[@]}" -eq 2 || { echo "expected two architecture builds"; exit 1; }
+          for app in "${apps[@]}"; do
+            test -x "$app/Contents/Resources/vocalis-helper"
+            hook="$app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/build/Release/uiohook_napi.node"
+            test -f "$hook"
+            test ! -d "$app/Contents/Resources/app.asar.unpacked/node_modules/uiohook-napi/prebuilds"
+            app_arch="$(lipo -archs "$app/Contents/MacOS/Vocalis")"
+            hook_arch="$(lipo -archs "$hook")"
+            test "$app_arch" = "$hook_arch" || {
+              echo "$app has app architecture $app_arch but key hook architecture $hook_arch"
+              exit 1
+            }
+            helper_arch="$(lipo -archs "$app/Contents/Resources/vocalis-helper")"
+            test "$app_arch" = "$helper_arch" || {
+              echo "$app has app architecture $app_arch but helper architecture $helper_arch"
+              exit 1
+            }
+          done
+
+  # One check to require in branch protection, whichever jobs ran.
+  ci-ok:
+    name: CI passed
+    if: always()
+    needs: [changes, checks, smoke, desktop-mac]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail if any job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo "All required jobs passed or were not needed."

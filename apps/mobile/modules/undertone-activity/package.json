@@ -1,0 +1,7 @@
+{
+  "name": "undertone-activity",
+  "version": "0.1.0",
+  "description": "Undertone's other ways in: the iOS Live Activity, widget data and App Intent commands; on Android the Quick Settings tile, home-screen widget and share target.",
+  "private": true,
+  "main": "index.ts"
+}

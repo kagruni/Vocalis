@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="undertone_tile_dictate">Dictate</string>
+  <string name="undertone_tile_meeting">Meeting notes</string>
+  <string name="undertone_widget_name">Undertone</string>
+  <string name="undertone_widget_description">Your last transcript, and buttons to dictate or take meeting notes.</string>
+  <string name="undertone_widget_empty">Your last transcript appears here.</string>
+  <string name="undertone_widget_last">Last transcript</string>
+  <string name="undertone_widget_dictate">Dictate</string>
+  <string name="undertone_widget_meeting">Meeting</string>
+  <string name="undertone_share_polish">Polish with Undertone</string>
+  <string name="undertone_share_ask">Ask Undertone</string>
+  <string name="undertone_shortcut_dictate">Dictate</string>
+  <string name="undertone_shortcut_dictate_long">Start dictating</string>
+  <string name="undertone_shortcut_polish">Polish clipboard</string>
+  <string name="undertone_shortcut_polish_long">Polish the copied text</string>
+  <string name="undertone_shortcut_meeting">Meeting notes</string>
+  <string name="undertone_shortcut_meeting_long">Take meeting notes</string>
+  <!-- Moved out of the Kotlin views (phase 8) so the UI can be translated. -->
+  <string name="undertone_share_unreadable">Undertone could not read what was shared.</string>
+  <string name="undertone_share_picture_failed">Undertone could not open that picture.</string>
+</resources>

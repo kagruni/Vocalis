@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["UndertoneMeetingModule"],
+    "appDelegateSubscribers": ["UndertoneMeetingAppDelegate"]
+  },
+  "android": {
+    "modules": ["com.undertone.meeting.UndertoneMeetingModule"]
+  }
+}

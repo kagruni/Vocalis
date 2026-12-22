@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+  <application>
+    <!-- The Undertone Keyboard: typing plus the dictation bar, for when the bubble is off or not allowed. -->
+    <service
+      android:name="com.undertone.ime.UndertoneKeyboardService"
+      android:exported="true"
+      android:label="@string/undertone_ime_label"
+      android:permission="android.permission.BIND_INPUT_METHOD">
+      <intent-filter>
+        <action android:name="android.view.InputMethod" />
+      </intent-filter>
+      <meta-data
+        android:name="android.view.im"
+        android:resource="@xml/undertone_input_method" />
+    </service>
+  </application>
+</manifest>

@@ -1,0 +1,7 @@
+{
+  "name": "undertone-meeting",
+  "version": "0.1.0",
+  "description": "The Notetaker's native side: long meeting recordings written to disk in one-minute files, pauses for calls, background recording with a Live Activity (iOS) or a foreground service and ongoing notification (Android), and start-of-event reminders.",
+  "private": true,
+  "main": "index.ts"
+}

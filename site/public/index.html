@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c1b19">
+    <meta name="apple-itunes-app" content="app-id=6847337627">
+    <meta name="description" content="Vocalis turns your voice into clear, useful words wherever you work.">
+    <title>Vocalis — voice in, words out</title>
+    <link rel="icon" href="/assets/mark-single.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css?v=4">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="wave" viewBox="30 300 940 390"><path d="M70 493C150 493 195 369 280 369C360 369 455 618 500 618C545 618 640 369 720 369C805 369 850 493 930 493" fill="none" stroke="currentColor" stroke-width="104" stroke-linecap="round"/></symbol>
+      <symbol id="option" viewBox="0 0 24 24"><path d="M3 5.5h5.2l7.2 13H21M14.5 5.5H21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="nav shell">
+      <a class="brand" href="/" aria-label="Vocalis home"><img src="/assets/logo-dark.svg" width="158" height="31" alt=""></a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#models">Models</a>
+        <a class="button button-small" href="#download">Download</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <h1>
+          <span class="sr">Voice in. Words out.</span>
+          <span class="voice-line" id="voice-line" aria-hidden="true"><span>V</span><span>o</span><span>i</span><span>c</span><span>e</span> <span>i</span><span>n</span><span>.</span></span>
+          <span class="word-line" aria-hidden="true">Words out.</span>
+        </h1>
+
+        <div class="hero-lower">
+          <div class="hero-copy">
+            <p class="lede">Vocalis turns what you say into clear, useful text in the app you are already using. Dictate, polish, and keep your meetings moving.</p>
+            <div class="actions">
+              <a class="button" href="#download">Get Vocalis for Mac</a>
+              <a class="button button-light" href="https://apps.apple.com/app/id6847337627">Get it for iPhone &amp; iPad</a>
+            </div>
+            <p class="small">Private by design. Use your own AI provider keys.</p>
+          </div>
+
+          <div class="demo" id="demo">
+            <div class="sheet demo-sheet">
+              <p class="demo-text" id="demo-text" aria-live="polite"><span class="typed">Hey Sam, are you free for lunch on Wednesday?</span><i class="caret"></i></p>
+              <div class="pill" id="pill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <button class="key" id="key" type="button" aria-describedby="key-note"><svg aria-hidden="true"><use href="#option"/></svg><span>option</span></button>
+            <p class="small demo-note" id="key-note"><b>Hold a key. Speak naturally.</b> Try it with this one. The demo leaves your microphone off.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="settle shell" aria-label="Vocalis capabilities">
+        <svg viewBox="0 0 420 60" aria-hidden="true"><path d="M3 34C16 34 22 8 36 8C50 8 62 54 72 54C82 54 94 8 108 8C122 8 130 48 142 48C154 48 162 16 176 16C190 16 198 43 210 43C222 43 232 22 246 22C260 22 268 38 282 38C296 38 304 28 320 28C338 28 350 34 372 34L417 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+        <p>Made for the moments when typing gets in the way</p>
+      </section>
+
+      <section class="features shell" id="features">
+        <h2>Say it once.<br>Keep moving.</h2>
+
+        <article class="feature feature-wide">
+          <div class="feature-copy">
+            <h3>Dictate anywhere</h3>
+            <p>Hold a shortcut, speak, and release. Vocalis puts the finished text right at your cursor.</p>
+          </div>
+          <div class="specimen">
+            <p class="said" aria-label="Spoken: running ten minutes late start without me"><span style="--t:.5">running</span> <span style="--t:.95">ten</span> <span style="--t:.55">minutes</span> <span style="--t:1">late</span> <span style="--t:.45">start</span> <span style="--t:.75">without</span> <span style="--t:.3">me</span></p>
+            <p class="sheet written">Running ten minutes late. Start without me.<i class="caret"></i></p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="specimen">
+            <div class="styles" role="group" aria-label="Writing style">
+              <button type="button" aria-pressed="true" data-sample="Hi Sam, are you free for lunch tomorrow? Let me know what works.">Formal</button>
+              <button type="button" aria-pressed="false" data-sample="Hey Sam, are you free for lunch tomorrow? Let me know what works">Casual</button>
+              <button type="button" aria-pressed="false" data-sample="hey sam are you free for lunch tomorrow? let me know what works">Very casual</button>
+            </div>
+            <p class="sheet written" id="style-sample" aria-live="polite">Hi Sam, are you free for lunch tomorrow? Let me know what works.</p>
+          </div>
+          <div class="feature-copy">
+            <h3>Make words yours</h3>
+            <p>Clean up filler, fix punctuation, apply your style, or rewrite a thought with one shortcut.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="specimen">
+            <div class="sheet written notes">
+              <p><b>Decision</b>Launch moves to the 14th.</p>
+              <p><b>Action items</b></p>
+              <ul>
+                <li>Priya sends the new draft</li>
+                <li>Tom books the venue</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature-copy">
+            <h3>Leave meetings with clarity</h3>
+            <p>Record, transcribe, summarize, and keep the decisions and action items that matter.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="quiet shell" id="how-it-works">
+        <div class="quiet-copy">
+          <h2>The app stays out of the way.</h2>
+          <p>Vocalis lives in the background until you call it. Your history, settings, and API keys stay on your device. Choose the providers you trust and keep control of your data.</p>
+          <a class="text-link" href="#download">Start with Vocalis</a>
+        </div>
+        <div class="screen" aria-hidden="true">
+          <div class="menubar"><svg><use href="#wave"/></svg><span>09:41</span></div>
+          <svg class="wallpaper" viewBox="30 280 940 440" preserveAspectRatio="xMidYMid slice"><use href="#wave" x="30" y="280" width="940" height="440"/></svg>
+          <p class="actual">All of Vocalis while you work, actual size</p>
+          <div class="pill pill-idle"></div>
+        </div>
+      </section>
+
+      <section class="models flip" id="models">
+        <div class="shell">
+          <div class="models-head">
+            <h2>Pick the models you trust.</h2>
+            <p>These work natively. Add your key, choose a model, and Vocalis talks to the provider directly.</p>
+          </div>
+
+          <div class="models-grid">
+            <div class="models-speech">
+              <h3>Voice in <span>Speech-to-text</span></h3>
+              <p class="columns" aria-hidden="true"><span>After you stop</span><span class="live">While you speak</span></p>
+              <dl>
+                <div><dt>OpenAI</dt><dd><span class="both">GPT Transcribe</span><span class="live">GPT Live Transcribe</span><span class="live">GPT Realtime Whisper</span><span class="live">GPT Transcribe</span></dd></div>
+                <div><dt>ElevenLabs</dt><dd><span>Scribe v3</span><span>Scribe v2</span><span>Scribe v2 Medical</span><span class="live">Scribe v3 Live</span><span class="live">Scribe v2 Realtime</span></dd></div>
+                <div><dt>Mistral</dt><dd><span>Voxtral Mini Transcribe 3</span><span>Voxtral Small Transcribe 3</span><span class="live">Voxtral Mini Transcribe Realtime 3</span></dd></div>
+                <div><dt>xAI</dt><dd><span class="both">Grok Voice Transcribe 2.0</span><span class="live">Grok Voice Transcribe 2.0</span></dd></div>
+                <div><dt>Soniox</dt><dd><span>Soniox v6</span><span class="live">Soniox v6 real-time</span></dd></div>
+                <div><dt>Groq</dt><dd><span>Whisper Large v3 Turbo</span><span>Whisper Large v3</span></dd></div>
+                <div><dt>Your own server</dt><dd><span>Any OpenAI-compatible transcription API</span></dd></div>
+              </dl>
+              <p class="legend"><span class="live">Transcribes while you are still speaking</span></p>
+            </div>
+
+            <div class="models-words">
+              <h3>Words out <span>Cleanup, rewriting and notes</span></h3>
+              <dl>
+                <div><dt>Claude</dt><dd><span>Opus 5.5 <em>Most capable</em></span><span>Sonnet 5.5 <em>Balanced</em></span><span>Haiku 5.5 <em>Fastest</em></span></dd></div>
+                <div><dt>OpenAI</dt><dd><span>GPT-6.3 Astra <em>Most capable</em></span><span>GPT-6.2 Sol <em>Balanced</em></span><span>GPT-6.1 Terra <em>Fast</em></span><span>GPT-6 Luna <em>Fast, economical</em></span></dd></div>
+                <div><dt>Mistral</dt><dd><span>Mistral Large 4 <em>Most capable</em></span><span>Mistral Small 4 <em>Fastest</em></span><span>Codestral <em>Code and text</em></span><span>Pixtral Large <em>Text and vision</em></span></dd></div>
+                <div><dt>xAI</dt><dd><span>Grok 4.7 <em>Most capable</em></span></dd></div>
+                <div><dt>Groq</dt><dd><span>GPT OSS 120B <em>Best quality</em></span><span>GPT OSS 20B <em>Fastest</em></span></dd></div>
+                <div><dt>Your own endpoint</dt><dd><span>Any OpenAI-compatible chat API, including Ollama and LM Studio</span></dd></div>
+              </dl>
+              <p class="small">All of these are in the Mac app. On iPhone and iPad, speech runs on OpenAI, Groq or your own server, and writing on Claude or your own endpoint.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="download" id="download">
+        <div class="shell download-grid">
+          <div>
+            <h2>Your next sentence is ready.<i class="caret"></i></h2>
+            <p>On iPhone or iPad, get Vocalis from the App Store. On Mac, check your chip in the Apple menu under About This Mac, then download the matching installer.</p>
+          </div>
+          <div class="download-actions">
+            <a class="button" href="https://eu2.contabostorage.com/618a6dd3a14f4bc48a5f07b5e419a97b:vocalis/mac-updates/installers/Vocalis-latest-arm64.dmg">Download for Apple silicon</a>
+            <a class="button" href="https://eu2.contabostorage.com/618a6dd3a14f4bc48a5f07b5e419a97b:vocalis/mac-updates/installers/Vocalis-latest-x64.dmg">Download for Intel</a>
+            <a class="button" href="https://apps.apple.com/app/id6847337627">Download on the App Store</a>
+            <p class="small">Bring your own AI provider key. The Mac app requires macOS 13 or later.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a class="brand" href="/" aria-label="Vocalis home"><img src="/assets/logo-dark.svg" width="158" height="31" alt=""></a>
+      <a href="/support.html">Mobile support</a>
+      <a href="/privacy.html">Mobile privacy</a>
+      <p>© 2026 Vocalis</p>
+    </footer>
+    <script src="/site.js?v=4"></script>
+  </body>
+</html>

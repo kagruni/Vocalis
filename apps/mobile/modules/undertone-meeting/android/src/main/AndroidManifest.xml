@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+  <application>
+    <!--
+      The Notetaker's recording: a foreground service of type microphone, started from the app
+      while it is in front, with an ongoing notification (timer, Stop).
+    -->
+    <service
+      android:name="com.undertone.meeting.MeetingRecordingService"
+      android:exported="false"
+      android:foregroundServiceType="microphone" />
+
+    <!-- Start-of-event reminders ("Take notes?"), scheduled with inexact alarms. -->
+    <receiver
+      android:name="com.undertone.meeting.EventReminderReceiver"
+      android:exported="false" />
+  </application>
+</manifest>

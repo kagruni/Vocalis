@@ -1,0 +1,67 @@
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+#root {
+  padding: 12px;
+}
+
+/* Like the pill, the card floats over other apps, so it is always dark. */
+.answer-card {
+  --ink: #f6f5f2;
+  --surface-sunken: rgb(255 255 255 / 10%);
+  --accent: #f08a54;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  background: #1c1b19;
+  border: 1px solid rgb(255 255 255 / 14%);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+  overflow: hidden;
+}
+
+.answer-card header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px 9px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  -webkit-app-region: drag;
+}
+
+.answer-question {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(246 245 242 / 60%);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer-card button {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 10%);
+  color: var(--ink);
+  font-size: 12px;
+  -webkit-app-region: no-drag;
+}
+
+.answer-card button:hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.answer-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+  font-size: 13.5px;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "undertone-ime",
+  "version": "0.1.0",
+  "description": "The Undertone Keyboard for Android: an input method with typing and the same dictation bar as the bubble, for phones where the bubble is off or not allowed.",
+  "private": true,
+  "main": "index.ts"
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>IsASCIICapable</key>
+			<false/>
+			<key>PrefersRightToLeft</key>
+			<false/>
+			<key>PrimaryLanguage</key>
+			<string>en-US</string>
+			<!-- Full Access lets the keyboard reach the network, the shared container and the app.
+			     Typing still works without it (App Review 4.4.1). -->
+			<key>RequestsOpenAccess</key>
+			<true/>
+		</dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.keyboard-service</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
+	</dict>
+	<!-- Engine A records through WebKit inside the keyboard; the permission itself is granted in
+	     the app, which shares it with its extensions. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The Undertone keyboard records your voice while you dictate and sends the audio to the speech-to-text service you set up.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Undertone shows what you are saying while you dictate, using speech recognition on this iPhone.</string>
+	<!-- Read by the keyboard's Swift code; must match identity.js (checked by a unit test). -->
+	<key>UndertoneAppGroup</key>
+	<string>group.com.undertone.mobile</string>
+	<key>UndertoneKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.undertone.mobile.shared</string>
+</dict>
+</plist>

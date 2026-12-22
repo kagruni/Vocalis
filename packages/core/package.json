@@ -1,0 +1,33 @@
+{
+  "name": "@undertone/core",
+  "version": "0.1.0",
+  "description": "The logic Vocalis's desktop and mobile apps share: types, text rules, prompts, provider clients, audio and meeting helpers, and the database schema.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./appCategories": "./src/appCategories.ts",
+    "./audio": "./src/audio/index.ts",
+    "./calendar": "./src/calendar/index.ts",
+    "./calls": "./src/calls/index.ts",
+    "./db": "./src/db/index.ts",
+    "./dictation": "./src/dictation/index.ts",
+    "./defaults": "./src/defaults.ts",
+    "./links": "./src/links/index.ts",
+    "./keyboard": "./src/keyboard/index.ts",
+    "./meetings": "./src/meetings/index.ts",
+    "./prompts": "./src/prompts/index.ts",
+    "./providers": "./src/providers/index.ts",
+    "./speakers": "./src/speakers/index.ts",
+    "./streaming": "./src/streaming/index.ts",
+    "./style": "./src/style/index.ts",
+    "./text": "./src/text/index.ts",
+    "./types": "./src/types/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tests/tsconfig.json"
+  }
+}

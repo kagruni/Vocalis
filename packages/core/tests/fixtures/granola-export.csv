@@ -1,0 +1,20 @@
+﻿Document_ID,document_title,workspace_name,document_created,summary,notes,transcript
+doc-001,Q4 planning,Acme,2025-11-03T15:00:00.000Z,"### Summary
+We agreed on the Q4 roadmap.
+
+- Launch ""Atlas"" in November
+- Hire two engineers, one in Berlin
+
+---
+Chat with meeting transcript: https://notes.granola.ai/d/0f1e2d3c","my notes: push back on the date,
+ask Priya about budget","Me: Shall we start with the roadmap?
+Them: Yes, Atlas first.
+
+Them: November works for us.
+Me: Great, then let's lock it."
+doc-002,Customer call — Initech,,"Nov 4, 2025 3:04 PM PST",Short call about renewal.,,"[00:05] They want a 2-year term.
+[01:10] Pricing stays flat."
+,Row without id,Acme,2025-11-05T10:00:00Z,x,,
+doc-004,Row with a bad date,Acme,sometime last week,x,,
+doc-005,Standup,Acme,"November 6, 2025 at 9:30 AM",,nothing to note,
+doc-002,Customer call — Initech (edited),,"Nov 4, 2025 3:04 PM PST","Short call about renewal, updated.",,They want a 2-year term.

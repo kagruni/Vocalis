@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="undertone_ime_label">Undertone Keyboard</string>
+  <string name="undertone_ime_subtype">English (US)</string>
+  <!-- Moved out of the Kotlin views (phase 8) so the UI can be translated. -->
+  <string name="undertone_ime_style">Style for the next dictations</string>
+  <string name="undertone_ime_writing">Command and polish</string>
+  <string name="undertone_ime_undo">Undo</string>
+  <string name="undertone_ime_undo_description">Undo the last dictation</string>
+  <string name="undertone_ime_paste_last">Paste last</string>
+  <string name="undertone_ime_paste_last_description">Paste the last transcript</string>
+  <string name="undertone_ime_cancel">Cancel dictation</string>
+  <string name="undertone_ime_finish">Finish and insert</string>
+  <string name="undertone_ime_writing_off">Command and polish are off in this field.</string>
+  <string name="undertone_ime_command">Command</string>
+  <string name="undertone_ime_command_description">Say what to do with the selected text</string>
+  <string name="undertone_ime_polish">Polish: %1$s</string>
+  <string name="undertone_ime_on_clipboard">Undertone: the dictation is on the clipboard.</string>
+  <string name="undertone_ime_listening">Listening… %1$d:%2$02d</string>
+  <string name="undertone_ime_starting">Starting…</string>
+  <string name="undertone_ime_writing_status">Writing…</string>
+  <string name="undertone_ime_copied">Copied to the clipboard.</string>
+  <string name="undertone_ime_hint">Hold to talk, or tap</string>
+  <string name="undertone_ime_text_changed">The text changed since; the dictation is on the clipboard instead.</string>
+  <string name="undertone_ime_dictation_off">Dictation is off in password and number fields.</string>
+  <string name="undertone_ime_key_shift">Shift</string>
+  <string name="undertone_ime_key_delete">Delete</string>
+  <string name="undertone_ime_key_space">Space</string>
+  <string name="undertone_ime_key_return">Return</string>
+  <string name="undertone_ime_key_globe">Next keyboard</string>
+</resources>

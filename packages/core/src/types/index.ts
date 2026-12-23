@@ -141,7 +141,13 @@ export interface Settings {
     delay?: StreamingDelay
   }
   cleanup: {
+    /** Clean up dictations. On the phone, which has one switch, it covers everything the model does. */
     enabled: boolean
+    /**
+     * Let the model work on meetings: notes, translation, speaker names and questions. Missing
+     * means the same as `enabled`.
+     */
+    meetings?: boolean
     provider: CleanupProvider
     model: string
     /** Used by a custom `openai-compatible` cleanup provider. */

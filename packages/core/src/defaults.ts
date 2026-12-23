@@ -324,6 +324,7 @@ export function defaultSettings(platform: Platform): Settings {
     },
     cleanup: {
       enabled: true,
+      meetings: true,
       provider: 'anthropic',
       model: DEFAULT_CLAUDE_MODEL,
       baseUrl: 'https://api.openai.com/v1',

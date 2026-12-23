@@ -7,7 +7,7 @@ import type { MeetingTranslationHook } from './recorder'
 
 export interface MeetingTranslationDeps {
   db: Pick<Database, 'setSegmentTranslation'>
-  /** The user's cleanup model, which also translates; `null` when it is switched off. */
+  /** The user's cleanup model, which also translates; `null` when it is switched off for meetings. */
   languageModel(): LanguageModel | null
   vocabulary(): string[]
   /** A line's translation was stored. */
@@ -39,7 +39,7 @@ export class MeetingTranslation implements MeetingTranslationHook {
     if (language !== null) {
       if (!TRANSLATION_LANGUAGES.some((known) => known.code === language)) throw new Error(`Unknown language: ${language}`)
       if (!this.deps.languageModel()) {
-        throw new Error('Translation uses the cleanup model. Turn it on in Settings to translate meetings.')
+        throw new Error('Translation uses the cleanup model. Turn it on for meetings in Settings.')
       }
     }
     this.translatorFor(meetingId).setLanguage(language)

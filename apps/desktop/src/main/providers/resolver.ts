@@ -16,7 +16,9 @@ import {
   describeError,
   providerInfo,
   streamingFor,
+  modelAllowedFor,
   type LanguageModel,
+  type ModelUse,
   transcribeWith,
   transcriptionSecretId,
   type Transcription,
@@ -124,10 +126,10 @@ export class ProviderResolver {
     return { separator: new OpenAISeparator({ baseUrl: transcription.baseUrl, apiKey }) }
   }
 
-  /** The model that tidies transcripts and runs voice commands, or `null` when cleanup is off. */
-  languageModel(): LanguageModel | null {
+  /** The cleanup model, or `null` when it is switched off for this use. */
+  languageModel(use: ModelUse): LanguageModel | null {
     const { cleanup } = this.settings()
-    if (!cleanup.enabled) return null
+    if (!modelAllowedFor(cleanup, use)) return null
     const endpoint = this.cleanupEndpoint()
     const hosted = chatProviderInfo(cleanup.provider)
     // Claude's SDK handles environment credentials and profiles itself. Only pass an explicit
@@ -173,7 +175,9 @@ export class ProviderResolver {
         return `${responding}, and live transcription with ${liveModel} works`
       }),
       check(async () => {
-        const model = this.languageModel()
+        // Commands and Polish use the model whatever the switches say, so a model with a key is checked.
+        const inUse = modelAllowedFor(this.settings().cleanup, 'links') || this.cleanupKey().key !== null
+        const model = inUse ? this.languageModel('request') : null
         if (!model) return 'Cleanup is switched off'
         await model.complete({ system: 'Reply with the single word "ready".', user: 'Are you there?' })
         return `${model.label} is responding`

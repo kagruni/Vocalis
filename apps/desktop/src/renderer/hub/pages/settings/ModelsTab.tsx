@@ -19,6 +19,7 @@ import {
   TRANSCRIPTION_PROVIDER_IDS,
   isOpenAITranscription,
   isRetiringTranscriptionModel,
+  modelAllowedFor,
   providerInfo,
   streamingProvider,
   supportsStreaming,
@@ -186,83 +187,90 @@ export function ModelsTab({ settings, info, update }: TabProps) {
 
       <Section title="Cleanup model">
         <Row
-          title="Clean up what I say"
-          detail="Removes filler, fixes punctuation, follows your style and powers command mode. It also writes meeting notes and, when you pick a language during a meeting, translates the live transcript. Off means the raw transcript is typed."
+          title="Clean up dictation"
+          detail="Removes filler, fixes punctuation and follows your style. Off means the raw transcript is typed."
         >
-          <Toggle label="Clean up what I say" checked={cleanup.enabled} onChange={(enabled) => update({ cleanup: { enabled } })} />
+          <Toggle label="Clean up dictation" checked={cleanup.enabled} onChange={(enabled) => update({ cleanup: { enabled } })} />
         </Row>
-        {cleanup.enabled && (
+        <Row
+          title="Use for meetings"
+          detail="Writes the notes, title and to-dos, translates the live transcript when you pick a language, suggests speaker names and answers your questions. Off means you only get the transcript."
+        >
+          <Toggle
+            label="Use for meetings"
+            checked={modelAllowedFor(cleanup, 'meetings')}
+            onChange={(meetings) => update({ cleanup: { meetings } })}
+          />
+        </Row>
+        <p className="card-note">Command mode, Polish and screen questions use this model whenever you run them, even with both switched off.</p>
+        <Row title="Provider">
+          <select value={cleanup.provider} onChange={(event) => chooseCleanup(event.target.value as CleanupProvider)}>
+            {(['anthropic', ...CHAT_PROVIDER_IDS, 'openai-compatible'] as CleanupProvider[]).map((provider) => (
+              <option key={provider} value={provider}>
+                {CLEANUP_PROVIDER_LABELS[provider]}
+              </option>
+            ))}
+          </select>
+        </Row>
+        {cleanup.provider === 'anthropic' ? (
+          <Row title="Model" detail="Opus gives the best edits; Haiku responds fastest.">
+            <select value={cleanup.model} onChange={(event) => update({ cleanup: { model: event.target.value } })}>
+              {CLAUDE_MODELS.map((model) => (
+                <option key={model.id} value={model.id}>
+                  {model.label} · {model.note}
+                </option>
+              ))}
+            </select>
+          </Row>
+        ) : cleanup.provider === 'openai-compatible' ? (
           <>
-            <Row title="Provider">
-              <select value={cleanup.provider} onChange={(event) => chooseCleanup(event.target.value as CleanupProvider)}>
-                {(['anthropic', ...CHAT_PROVIDER_IDS, 'openai-compatible'] as CleanupProvider[]).map((provider) => (
-                  <option key={provider} value={provider}>
-                    {CLEANUP_PROVIDER_LABELS[provider]}
-                  </option>
-                ))}
-              </select>
+            <Row title="Base URL" detail="Any server that speaks the OpenAI chat completions API, such as Ollama or LM Studio.">
+              <TextSetting value={cleanup.baseUrl} onCommit={(baseUrl) => update({ cleanup: { baseUrl } })} placeholder="http://localhost:11434/v1" />
             </Row>
-            {cleanup.provider === 'anthropic' ? (
-              <Row title="Model" detail="Opus gives the best edits; Haiku responds fastest.">
-                <select value={cleanup.model} onChange={(event) => update({ cleanup: { model: event.target.value } })}>
-                  {CLAUDE_MODELS.map((model) => (
-                    <option key={model.id} value={model.id}>
-                      {model.label} · {model.note}
-                    </option>
-                  ))}
-                </select>
-              </Row>
-            ) : cleanup.provider === 'openai-compatible' ? (
-              <>
-                <Row title="Base URL" detail="Any server that speaks the OpenAI chat completions API, such as Ollama or LM Studio.">
-                  <TextSetting value={cleanup.baseUrl} onCommit={(baseUrl) => update({ cleanup: { baseUrl } })} placeholder="http://localhost:11434/v1" />
-                </Row>
-                <Row title="Model">
-                  <TextSetting value={cleanup.model} onCommit={(model) => update({ cleanup: { model } })} placeholder="llama3.3" />
-                </Row>
-              </>
-            ) : (
-              <Row title="Model" detail={`Uses the ${CLEANUP_PROVIDER_LABELS[cleanup.provider]} chat API.`}>
-                <ModelPicker
-                  options={CHAT_PROVIDERS[cleanup.provider as keyof typeof CHAT_PROVIDERS]?.models ?? []}
-                  value={cleanup.model}
-                  fallback={CHAT_PROVIDERS[cleanup.provider as keyof typeof CHAT_PROVIDERS]?.defaultModel ?? ''}
-                  onChange={(model) => update({ cleanup: { model } })}
-                />
-              </Row>
-            )}
-            <Row
-              title="API key"
-              detail={
-                cleanup.provider === 'anthropic'
-                  ? undefined
-                  : cleanup.provider === 'openai-compatible'
-                    ? 'A matching speech-to-text key is reused when this endpoint is the same service.'
-                    : (
-                        <>
-                          The matching speech-to-text key is reused automatically. You can save a separate key here if needed.
-                          {cleanupProvider?.keyUrl && (
-                            <>
-                              {' '}
-                              <a href={cleanupProvider.keyUrl} target="_blank" rel="noreferrer">
-                                Get a key
-                              </a>
-                            </>
-                          )}
-                        </>
-                      )
-              }
-            >
-              <SecretField
-                id={cleanupSecretId(cleanup.provider)}
-                source={secrets?.cleanup}
-                envHint={cleanup.provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : null}
-                service={cleanup.provider === 'anthropic' ? 'Claude' : cleanup.provider === 'openai-compatible' ? undefined : CLEANUP_PROVIDER_LABELS[cleanup.provider]}
-                onSaved={setSecrets}
-              />
+            <Row title="Model">
+              <TextSetting value={cleanup.model} onCommit={(model) => update({ cleanup: { model } })} placeholder="llama3.3" />
             </Row>
           </>
+        ) : (
+          <Row title="Model" detail={`Uses the ${CLEANUP_PROVIDER_LABELS[cleanup.provider]} chat API.`}>
+            <ModelPicker
+              options={CHAT_PROVIDERS[cleanup.provider as keyof typeof CHAT_PROVIDERS]?.models ?? []}
+              value={cleanup.model}
+              fallback={CHAT_PROVIDERS[cleanup.provider as keyof typeof CHAT_PROVIDERS]?.defaultModel ?? ''}
+              onChange={(model) => update({ cleanup: { model } })}
+            />
+          </Row>
         )}
+        <Row
+          title="API key"
+          detail={
+            cleanup.provider === 'anthropic'
+              ? undefined
+              : cleanup.provider === 'openai-compatible'
+                ? 'A matching speech-to-text key is reused when this endpoint is the same service.'
+                : (
+                    <>
+                      The matching speech-to-text key is reused automatically. You can save a separate key here if needed.
+                      {cleanupProvider?.keyUrl && (
+                        <>
+                          {' '}
+                          <a href={cleanupProvider.keyUrl} target="_blank" rel="noreferrer">
+                            Get a key
+                          </a>
+                        </>
+                      )}
+                    </>
+                  )
+          }
+        >
+          <SecretField
+            id={cleanupSecretId(cleanup.provider)}
+            source={secrets?.cleanup}
+            envHint={cleanup.provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : null}
+            service={cleanup.provider === 'anthropic' ? 'Claude' : cleanup.provider === 'openai-compatible' ? undefined : CLEANUP_PROVIDER_LABELS[cleanup.provider]}
+            onSaved={setSecrets}
+          />
+        </Row>
         <Row title="Check the connection" detail="Sends one second of silence and a one-word prompt to confirm both models respond.">
           <button type="button" className="button" disabled={test === 'running'} onClick={runTest}>
             {test === 'running' ? 'Checking…' : 'Run check'}

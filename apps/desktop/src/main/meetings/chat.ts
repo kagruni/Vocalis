@@ -36,7 +36,7 @@ export async function askQuestion(threadId: string, text: string, deps: ChatDeps
   const question = text.trim()
   if (!question) throw new Error('Type a question first')
   const model = deps.languageModel()
-  if (!model) throw new Error('Asking questions needs a cleanup model. Set one up in Settings.')
+  if (!model) throw new Error('Asking questions needs a cleanup model. Turn it on for meetings in Settings.')
 
   let system: string
   if (threadId === LIBRARY_THREAD) {

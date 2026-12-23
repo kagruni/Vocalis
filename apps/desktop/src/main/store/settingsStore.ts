@@ -39,6 +39,10 @@ export class SettingsStore {
     if (saved && saved.transcription?.retirementChecked !== true) {
       this.settings = mergeSettings(this.settings, { transcription: { retirementChecked: false } })
     }
+    // Dictation and meetings used to share one switch; meetings start out where it was left.
+    if (saved && saved.cleanup?.meetings === undefined) {
+      this.settings = mergeSettings(this.settings, { cleanup: { meetings: this.settings.cleanup.enabled } })
+    }
     const migrated = migrateSettings(this.settings)
     if (migrated !== this.settings) {
       this.settings = migrated

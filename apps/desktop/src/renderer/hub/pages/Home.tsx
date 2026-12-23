@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { APP_NAME, STYLE_LABELS } from '@undertone/core/defaults'
-import { TRANSCRIPTION_RETIREMENT_DATE, providerInfo } from '@undertone/core/providers'
+import { TRANSCRIPTION_RETIREMENT_DATE, modelAllowedFor, providerInfo } from '@undertone/core/providers'
 import type { DeepPartial, HistoryEntry, SecretStatus, Settings, Stats } from '@undertone/core/types'
 import type { AppInfo, Permissions } from '@shared/types'
 import { bridge } from '../../shared/bridge'
@@ -284,7 +284,8 @@ function Setup({ info, settings, goTo, onDone }: { info: AppInfo; settings: Sett
   const micReady = permissions.microphone === 'granted' || permissions.microphone === 'not-needed'
   const accessReady = permissions.accessibility === 'granted' || permissions.accessibility === 'not-needed'
   const speechReady = secrets.transcription !== 'none' || !providerInfo(settings.transcription.provider).needsKey
-  const cleanupReady = !settings.cleanup.enabled || secrets.cleanup !== 'none'
+  // With both switches off nothing needs the model unasked, so no key is missing.
+  const cleanupReady = !modelAllowedFor(settings.cleanup, 'links') || secrets.cleanup !== 'none'
   const ready = micReady && accessReady && speechReady
 
   const askMicrophone = (): void => {
@@ -320,7 +321,7 @@ function Setup({ info, settings, goTo, onDone }: { info: AppInfo; settings: Sett
         done={cleanupReady}
         optional
         title="Add a cleanup model"
-        detail="Removes filler words, fixes punctuation and powers command mode. Without it you get the raw transcript."
+        detail="Removes filler words, fixes punctuation, writes meeting notes and powers command mode. Without it you get the raw transcript."
       >
         <button type="button" className="button" onClick={() => goTo('settings/models')}>
           Open settings

@@ -77,7 +77,7 @@ describe('ProviderResolver', () => {
     const same = setup({ cleanup: { provider: 'groq', model: 'llama-3.1-8b-instant' } })
     same.secrets.set('transcription:groq', 'gsk-one')
     expect(same.resolver.secretStatus().cleanup).toBe('reused')
-    expect(same.resolver.languageModel()).toBeInstanceOf(ChatEndpointModel)
+    expect(same.resolver.languageModel('dictation')).toBeInstanceOf(ChatEndpointModel)
 
     same.secrets.set(cleanupSecretId('groq'), 'gsk-override')
     expect(same.resolver.secretStatus().cleanup).toBe('stored')
@@ -101,12 +101,12 @@ describe('ProviderResolver', () => {
     })
     t.secrets.set('transcription:custom', 'sk-custom-openai')
     expect(t.resolver.secretStatus().cleanup).toBe('reused')
-    expect(t.resolver.languageModel()).toBeInstanceOf(ChatEndpointModel)
+    expect(t.resolver.languageModel('dictation')).toBeInstanceOf(ChatEndpointModel)
   })
 
   it('fails clearly when a hosted cleanup provider has no key', async () => {
     const t = setup({ cleanup: { provider: 'openai', model: 'gpt-6.2-sol' } })
-    await expect(t.resolver.languageModel()?.complete({ system: 's', user: 'u' })).rejects.toThrow('Add an OpenAI API key in Settings')
+    await expect(t.resolver.languageModel('dictation')?.complete({ system: 's', user: 'u' })).rejects.toThrow('Add an OpenAI API key in Settings')
   })
 
   it('does not send a legacy generic cleanup key to a newly selected hosted provider', () => {
@@ -117,32 +117,42 @@ describe('ProviderResolver', () => {
 
   it('builds the cleanup model the settings ask for, and none when cleanup is off', () => {
     const t = setup()
-    expect(t.resolver.languageModel()).toBeInstanceOf(ClaudeModel)
-    expect(t.resolver.languageModel()?.label).toBe('claude-opus-5-5')
+    expect(t.resolver.languageModel('dictation')).toBeInstanceOf(ClaudeModel)
+    expect(t.resolver.languageModel('dictation')?.label).toBe('claude-opus-5-5')
 
     t.change({ cleanup: { provider: 'openai-compatible', baseUrl: 'http://localhost:11434/v1', model: 'llama3.3' } })
-    expect(t.resolver.languageModel()).toBeInstanceOf(ChatEndpointModel)
-    expect(t.resolver.languageModel()?.label).toBe('llama3.3')
+    expect(t.resolver.languageModel('dictation')).toBeInstanceOf(ChatEndpointModel)
+    expect(t.resolver.languageModel('dictation')?.label).toBe('llama3.3')
 
     t.change({ cleanup: { enabled: false } })
-    expect(t.resolver.languageModel()).toBeNull()
+    expect(t.resolver.languageModel('dictation')).toBeNull()
+  })
+
+  it('switches dictation and meetings separately, and always answers a direct request', () => {
+    const allowed = (cleanup: { enabled: boolean; meetings?: boolean }): string[] => {
+      const { resolver } = setup({ cleanup })
+      return (['dictation', 'meetings', 'links', 'request'] as const).filter((use) => resolver.languageModel(use) !== null)
+    }
+    expect(allowed({ enabled: false, meetings: true })).toEqual(['meetings', 'links', 'request'])
+    expect(allowed({ enabled: true, meetings: false })).toEqual(['dictation', 'links', 'request'])
+    expect(allowed({ enabled: false, meetings: false })).toEqual(['request'])
   })
 
   it('keeps one client until the configuration or key changes', () => {
     const t = setup()
-    const first = t.resolver.languageModel()
-    expect(t.resolver.languageModel()).toBe(first)
+    const first = t.resolver.languageModel('dictation')
+    expect(t.resolver.languageModel('dictation')).toBe(first)
 
     t.secrets.set(cleanupSecretId('anthropic'), 'sk-ant-new')
-    const second = t.resolver.languageModel()
+    const second = t.resolver.languageModel('dictation')
     expect(second).not.toBe(first)
 
     t.change({ cleanup: { model: 'claude-haiku-5-5' } })
-    expect(t.resolver.languageModel()).not.toBe(second)
+    expect(t.resolver.languageModel('dictation')).not.toBe(second)
   })
 
   it('turns failures into a readable check result', async () => {
-    const t = setup({ cleanup: { enabled: false } })
+    const t = setup({ cleanup: { enabled: false, meetings: false } })
     const result = await t.resolver.test()
     expect(result.transcription).toEqual({ ok: false, detail: 'Add an OpenAI speech-to-text API key in Settings' })
     expect(result.cleanup).toEqual({ ok: true, detail: 'Cleanup is switched off' })

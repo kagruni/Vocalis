@@ -412,7 +412,7 @@ function main(): void {
   const detectStyle = async (context: AppContext, signal: AbortSignal): Promise<StyleId | null> => {
     if (!isMac || !settings.get().styleDetection || !helper?.running) return null
     if (!isDetectableChatApp(context.app, context.bundleId)) return null
-    return styleDetector.detect(await helper.conversation(), providers.languageModel(), { signal })
+    return styleDetector.detect(await helper.conversation(), providers.languageModel('dictation'), { signal })
   }
 
   const modifierLabel = keyLabel(isMac ? 'MetaLeft' : 'ControlLeft', process.platform)
@@ -425,7 +425,7 @@ function main(): void {
     dictionary: () => db.listDictionary(),
     snippets: () => db.listSnippets(),
     transcribe: (audio) => providers.transcribe(audio),
-    languageModel: () => providers.languageModel(),
+    languageModel: (use) => providers.languageModel(use),
     detectStyle,
   }
 
@@ -508,7 +508,7 @@ function main(): void {
     runPolish(promptId, {
       controller,
       paster: { copySelection: () => paster.copySelection(), selectAll: () => paster.selectAll(), paste: deliver },
-      languageModel: () => providers.languageModel(),
+      languageModel: () => providers.languageModel('request'),
       captureContext,
       prompts: () => settings.get().polish.prompts,
       spokenLanguages: () => settings.get().languages,
@@ -534,7 +534,7 @@ function main(): void {
     settings: () => settings.get().links,
     // A smoke run reads titles from its own stand-in site, and from nowhere else.
     fetchTitle: (url) => fetchPageTitle(url, process.env.VOCALIS_SMOKE ? smokeTitleOptions() : undefined),
-    label: (url, pageTitle) => labelWithModel(providers.languageModel(), url, pageTitle),
+    label: (url, pageTitle) => labelWithModel(providers.languageModel('links'), url, pageTitle),
     onChanged: () => toAll('links:changed'),
     onNudge: (link) => nudgeLinks(link),
   })
@@ -642,7 +642,7 @@ function main(): void {
   let partialsSent = 0
   const translation = new MeetingTranslation({
     db,
-    languageModel: () => providers.languageModel(),
+    languageModel: () => providers.languageModel('meetings'),
     vocabulary: () => vocabularyTerms(db.listDictionary()),
     onTranslated: (meetingId, result) => toAll('meetings:translated', meetingId, result),
     onPaused: (meetingId, message) => meetings.translationPaused(meetingId, message),
@@ -673,7 +673,7 @@ function main(): void {
     audio: audioStore,
     separator: () => providers.separator(),
     suggestNames: () => settings.get().speakers.suggestNames,
-    languageModel: () => providers.languageModel(),
+    languageModel: () => providers.languageModel('meetings'),
     references: (attendees) => (settings.get().speakers.rememberVoices ? voices.references(attendees) : []),
     translate: (meetingId, language, segments) => translation.translateLines(meetingId, language, segments, db.listSpeakers(meetingId)),
     onChanged: (meetingId) => toAll('meetings:changed', meetingId),
@@ -692,7 +692,7 @@ function main(): void {
       partialsSent++
       toAll('meetings:partial', meetingId, speaker, turnId, text)
     },
-    languageModel: () => providers.languageModel(),
+    languageModel: () => providers.languageModel('meetings'),
     vocabulary: () => vocabularyTerms(db.listDictionary()),
     currentEvent: () => calendar.current(),
     findEvent: (id) => calendar.find(id),
@@ -782,7 +782,7 @@ function main(): void {
     startMeeting: (options) => meetings.start(options),
     stopMeeting: () => meetings.stop(),
     hasRecordedMeeting: () => db.listMeetings({}).some((meeting) => !meeting.importSource),
-    languageModel: () => providers.languageModel(),
+    languageModel: () => providers.languageModel('meetings'),
     transcript: () => {
       const { meetingId } = meetings.getState()
       return meetingId ? db.listSegments(meetingId) : []
@@ -1120,7 +1120,7 @@ function main(): void {
     toAll('todos:changed')
   })
   handle('chat:list', (threadId) => db.listChat(threadId))
-  handle('chat:send', (threadId, text) => askQuestion(threadId, text, { db, languageModel: () => providers.languageModel() }))
+  handle('chat:send', (threadId, text) => askQuestion(threadId, text, { db, languageModel: () => providers.languageModel('meetings') }))
   handle('chat:clear', (threadId) => db.clearChat(threadId))
   handle('calendar:upcoming', () => calendar.upcoming())
   handle('calendar:refresh', () => refreshCalendar())
@@ -1172,7 +1172,7 @@ function main(): void {
     toAll('samples:changed')
   })
   handle('voice:buildProfile', async () => {
-    const model = providers.languageModel()
+    const model = providers.languageModel('request')
     if (!model) throw new Error('Building a voice profile needs a cleanup model. Set one up in Settings.')
     const profile = await buildVoiceProfile(model, db.listSamples(), { timeoutMs: 90_000 })
     settings.update({ voice: { profile } })

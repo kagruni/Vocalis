@@ -5,40 +5,20 @@ import './whatsNew.css'
 
 const slides = [
   {
-    title: 'Put the pill where you want it',
-    description: 'Drag any pill button along the bottom or up either side. The pill snaps to the center of each edge. Keep dragging to move past it.',
-    demo: <PillDemo />,
-  },
-  {
-    title: 'Dictate without holding a key',
-    description: 'Choose Hands-free in Settings → Shortcuts. Press your shortcut once to start dictating and again to finish, even in another app.',
-    demo: <ShortcutDemo />,
-  },
-  {
-    title: 'Fewer mix-ups between languages',
-    description: 'Pick your languages in Settings → Dictation. If a transcript contains an unexpected writing system, Vocalis can try again using your languages.',
-    demo: <LanguageDemo />,
-  },
-  {
-    title: 'Use one key for speech and cleanup',
-    description: 'In Settings → Models & keys, choose the same supported provider for speech and cleanup. Leave the cleanup key blank to reuse the speech key.',
+    title: 'Meeting notes without touching your dictation',
+    description: 'Both now have their own switch in Settings → Models & keys. Turn on only “Use for meetings” to get notes and to-dos while your dictations are typed as you said them.',
     demo: (
       <div className="tour-example">
-        <div><Icon name="mic" /> Speech to text <strong>OpenAI</strong></div>
-        <div><Icon name="sparkle" /> Cleanup <strong>OpenAI</strong></div>
-        <div className="tour-retry"><Icon name="check" /> Using the same API key</div>
+        <div>Clean up dictation <span className="tour-switch" /></div>
+        <div>Use for meetings <span className="tour-switch is-on" /></div>
+        <div className="tour-retry"><Icon name="check" /> Notes and to-dos still written</div>
       </div>
     ),
   },
   {
-    title: 'Leave off the final period',
-    description: 'For a more casual message, turn off “Add a full stop at the end” in Settings → General. Question marks and exclamation marks stay.',
-    demo: (
-      <div className="tour-example">
-        <div>Add a full stop at the end <span className="tour-switch" /></div>
-        <div className="tour-message">See you soon<span className="tour-original">.</span></div>
-      </div>
-    ),
+    title: 'Polish only when you want it',
+    description: 'Once a model is set up, Polish, command mode and screen questions work even with both switches off. Dictate freely, then press your Polish shortcut to tidy the text.',
+    demo: <PolishDemo />,
   },
 ]
 
@@ -104,64 +84,15 @@ export function WhatsNew({ onClose }: { onClose(): void }) {
   )
 }
 
-function PillDemo() {
+function PolishDemo() {
   return (
-    <svg viewBox="0 0 440 202" className="tour-desktop">
-      <defs>
-        <linearGradient id="tour-sky" x2="0" y2="1">
-          <stop stopColor="#9898ca" /><stop offset=".62" stopColor="#ffc2a3" /><stop offset="1" stopColor="#ffdcad" />
-        </linearGradient>
-        <linearGradient id="tour-hill" x2="1" y2=".3">
-          <stop stopColor="#575582" /><stop offset="1" stopColor="#a77f9b" />
-        </linearGradient>
-      </defs>
-      <rect width="440" height="202" fill="url(#tour-sky)" />
-      <circle cx="309" cy="85" r="32" fill="#fff1cd" />
-      <path d="M0 128 Q66 110 126 116 T236 113 Q295 87 337 103 T440 78 V202H0" fill="#d89794" />
-      <path d="M0 84 C84 86 128 160 234 138 S386 72 440 100V202H0" fill="url(#tour-hill)" />
-      <path d="M0 135 C80 101 166 188 278 151 S390 112 440 127V202H0" fill="#4a476d" />
-      <path d="M0 155 Q65 137 190 175 T440 146V202H0" fill="#2b2b4c" />
-      <g className="tour-drag">
-        <g className="tour-turn">
-          <rect x="-32" y="-15" width="64" height="30" rx="15" fill="#1c1b19" stroke="#ffffff59" />
-          <rect className="tour-snap" x="-35" y="-18" width="70" height="36" rx="18" stroke="#ff9d67" strokeWidth="3" fill="none" />
-          <g transform="translate(-15 0)">
-            <g className="tour-upright" stroke="white" fill="none" strokeWidth="1.6" strokeLinecap="round">
-              <rect x="-2.7" y="-7" width="5.4" height="9" rx="2.7" />
-              <path d="M-5.5 -1a5.5 5.5 0 0 0 11 0M0 5v2" />
-            </g>
-          </g>
-          <circle cx="15" r="6" stroke="white" strokeWidth="1.5" fill="none" />
-          <circle cx="15" r="3" fill="white" />
-        </g>
-        <path className="tour-pointer" d="M0 0l1 20 5-5 4 8 4-2-4-8 7-1z" fill="#171614" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
-      </g>
-    </svg>
-  )
-}
-
-function ShortcutDemo() {
-  return (
-    <div className="tour-shortcut">
-      <div className="tour-recording">
-        <span className="tour-ready"><Icon name="mic" /> Ready</span>
-        <span className="tour-wave">{[7, 14, 21, 12, 24, 16, 8].map((height) => <i key={height} style={{ height }} />)}</span>
-        <span className="tour-finished"><Icon name="check" /> Done</span>
-      </div>
-      <div className="tour-keys"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>H</kbd></div>
-      <small>Example shortcut</small>
-    </div>
-  )
-}
-
-function LanguageDemo() {
-  return (
-    <div className="tour-language">
-      <div><span>German</span><span>English</span><span>Russian</span></div>
+    <div className="tour-polish">
       <div className="tour-sentence">
-        <span className="tour-original">Guten <mark>모르겐</mark></span>
-        <span className="tour-retry">Guten Morgen. <Icon name="check" /></span>
+        <span className="tour-original">um so see you at ten</span>
+        <span className="tour-retry">See you at ten. <Icon name="check" /></span>
       </div>
+      <div className="tour-keys"><kbd>⌃</kbd><kbd>⌥</kbd></div>
+      <small>Example Polish shortcut</small>
     </div>
   )
 }

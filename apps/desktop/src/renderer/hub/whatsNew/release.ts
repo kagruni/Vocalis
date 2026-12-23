@@ -1,5 +1,5 @@
 /** Match the version in the release PR. Other builds must never announce these changes. */
-export const TOUR_VERSION = '0.1.2'
+export const TOUR_VERSION = '0.1.3'
 
 /** Called on opening the hub, including after a quiet update or an install on quit. */
 export function claimTour(

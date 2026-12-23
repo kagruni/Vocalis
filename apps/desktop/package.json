@@ -1,7 +1,7 @@
 {
   "name": "vocalis",
   "productName": "Vocalis",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Hold a key, speak, and polished text lands in whatever app you're using.",
   "private": true,
   "license": "MIT",

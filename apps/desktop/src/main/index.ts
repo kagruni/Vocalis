@@ -408,9 +408,10 @@ function main(): void {
   }
 
   const styleDetector = new StyleDetector()
-  /** The formality of the chat on screen, when style detection is on and the helper can read it. */
+  /** The formality of the chat on screen, when dictation is cleaned up, style detection is on and the helper can read it. */
   const detectStyle = async (context: AppContext, signal: AbortSignal): Promise<StyleId | null> => {
-    if (!isMac || !settings.get().styleDetection || !helper?.running) return null
+    const { cleanup, styleDetection } = settings.get()
+    if (!isMac || !cleanup.enabled || !styleDetection || !helper?.running) return null
     if (!isDetectableChatApp(context.app, context.bundleId)) return null
     return styleDetector.detect(await helper.conversation(), providers.languageModel('dictation'), { signal })
   }

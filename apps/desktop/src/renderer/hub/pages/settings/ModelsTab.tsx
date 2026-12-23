@@ -202,8 +202,7 @@ export function ModelsTab({ settings, info, update }: TabProps) {
             onChange={(meetings) => update({ cleanup: { meetings } })}
           />
         </Row>
-        <p className="card-note">Command mode, Polish and screen questions use this model whenever you run them, even with both switched off.</p>
-        <Row title="Provider">
+        <Row title="Provider" detail="Command mode, Polish and screen questions use this model too, even with both switches off.">
           <select value={cleanup.provider} onChange={(event) => chooseCleanup(event.target.value as CleanupProvider)}>
             {(['anthropic', ...CHAT_PROVIDER_IDS, 'openai-compatible'] as CleanupProvider[]).map((provider) => (
               <option key={provider} value={provider}>

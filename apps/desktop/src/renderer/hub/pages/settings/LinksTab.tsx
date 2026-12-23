@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { modelAllowedFor } from '@undertone/core/providers'
 import { bridge } from '../../../shared/bridge'
 import { Row, Section, Toggle } from '../../components'
 import { cleanupServiceName } from '../../services'
@@ -7,7 +8,6 @@ import { useLinksStatus, type TabProps } from './fields'
 export function LinksTab({ settings, update }: TabProps) {
   const linksStatus = useLinksStatus()
   const [confirmClearLinks, setConfirmClearLinks] = useState(false)
-  const { cleanup } = settings
   return (
     <Section title="Copied links">
       <Row title="Keep copied links" detail="Web links you copy are kept on this computer so you can find them again. Links with passwords or tokens in them, sign-in and webhook links, local addresses and password-manager pages are never kept.">
@@ -22,7 +22,7 @@ export function LinksTab({ settings, update }: TabProps) {
       <Row
         title="Label links with the cleanup model"
         detail={
-          cleanup.enabled
+          modelAllowedFor(settings.cleanup, 'links')
             ? `When no title is found, sends the link (and nothing else) to ${cleanupServiceName(settings)} for a short label. Sign-in and other one-time links, and links to your local network or intranet, are never sent.`
             : 'Needs the cleanup model, which is switched off.'
         }

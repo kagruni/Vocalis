@@ -28,7 +28,7 @@ export function DictationTab({ settings, info, update }: TabProps) {
         >
           <LanguagePicker value={languages} onChange={(languages) => update(spokenLanguagesPatch(languages))} />
         </Row>
-        <Row title="Write in" detail="Speak one language and have it written in another. Needs the cleanup model.">
+        <Row title="Write in" detail="Speak one language and have it written in another. Needs “Clean up dictation” in Models & keys.">
           <select value={settings.translateTo ?? ''} onChange={(event) => update({ translateTo: event.target.value || null })}>
             <option value="">The language I speak</option>
             {LANGUAGES.filter((language) => language.code !== 'auto').map((language) => (

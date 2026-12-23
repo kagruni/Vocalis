@@ -20,8 +20,8 @@ export interface PipelineDeps {
     vocabulary: string[]
     signal: AbortSignal
   }): Promise<Transcription>
-  /** `null` when cleanup is switched off or no model is configured. */
-  languageModel(): LanguageModel | null
+  /** `null` when the model is switched off for this use. */
+  languageModel(use: 'dictation' | 'request'): LanguageModel | null
   /**
    * The style the user writes in, in the conversation on screen, when style detection is on and
    * can read it; `null` for no opinion. Runs while the audio is being transcribed.
@@ -105,7 +105,7 @@ export async function runPipeline(input: PipelineInput, deps: PipelineDeps): Pro
   const rawText = stripVocabularyEcho(heard.text, vocabulary).trim()
   if (!rawText) return { rawText: '', text: '', language: heard.language, warning: null, transcribedBy }
 
-  const model = deps.languageModel()
+  const model = deps.languageModel(input.mode === 'dictation' ? 'dictation' : 'request')
   const category = categorizeApp(input.context.app, input.context.bundleId)
   const situation = {
     category,

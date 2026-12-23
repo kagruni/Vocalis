@@ -64,7 +64,7 @@ export function Style({ settings, update }: { settings: Settings; update: Update
       lead="How your words are written depends on where you are typing. Pick a tone for each kind of app, and teach it how you write."
     >
       {!settings.cleanup.enabled && (
-        <div className="notice">Styles are applied by the cleanup model, which is switched off in Settings.</div>
+        <div className="notice">Styles are applied when dictation is cleaned up, which is switched off in Settings.</div>
       )}
       {CATEGORIES.map((category) => (
         <section key={category} className="section">

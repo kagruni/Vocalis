@@ -476,7 +476,7 @@ export class MeetingRecorder {
 
     const model = this.deps.languageModel()
     if (!model) {
-      done({ status: 'ready', error: 'Notes were not written because the cleanup model is switched off in Settings.' })
+      done({ status: 'ready', error: 'Notes were not written because the cleanup model is switched off for meetings in Settings.' })
       return
     }
     try {

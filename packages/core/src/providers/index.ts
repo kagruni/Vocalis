@@ -1,4 +1,4 @@
-import type { CleanupProvider, CleanupSecretId } from '../types'
+import type { CleanupProvider, CleanupSecretId, Settings } from '../types'
 
 export {
   CLAUDE_DEFAULT_TIMEOUT_MS,
@@ -37,6 +37,22 @@ export {
 } from './http'
 export type { ChatTurn, CompletionOptions, LanguageModel } from './languageModel'
 export type { TranscriptionRequest } from './transcription'
+
+/**
+ * What the cleanup model is wanted for. `request` is something the user just asked for (a command,
+ * Polish, a screen question, building a voice profile).
+ */
+export type ModelUse = 'dictation' | 'meetings' | 'links' | 'request'
+
+/**
+ * Whether the settings let the cleanup model be used for this. A request always is; link labels
+ * have a switch of their own, but happen unasked, so they stop when both main switches are off.
+ */
+export function modelAllowedFor({ enabled, meetings = enabled }: Pick<Settings['cleanup'], 'enabled' | 'meetings'>, use: ModelUse): boolean {
+  if (use === 'dictation') return enabled
+  if (use === 'meetings') return meetings
+  return use === 'request' || enabled || meetings
+}
 
 /** Where desktop stores the override for a selected cleanup provider. */
 export function cleanupSecretId(provider: CleanupProvider): CleanupSecretId {

@@ -56,6 +56,21 @@ describe('SettingsStore', () => {
     })
   })
 
+  it('starts the meetings switch where the single cleanup switch was left, then keeps the two apart', () => {
+    const path = join(dir, 'settings.json')
+    const switches = () => {
+      const { enabled, meetings } = new SettingsStore(path, 'darwin').get().cleanup
+      return { enabled, meetings }
+    }
+    writeFileSync(path, JSON.stringify({ cleanup: { enabled: false } }))
+    expect(switches()).toEqual({ enabled: false, meetings: false })
+    writeFileSync(path, JSON.stringify({ cleanup: { enabled: true } }))
+    expect(switches()).toEqual({ enabled: true, meetings: true })
+
+    new SettingsStore(path, 'darwin').update({ cleanup: { enabled: false } })
+    expect(switches()).toEqual({ enabled: false, meetings: true })
+  })
+
   it('moves a retired Groq cleanup default to a current model', () => {
     const path = join(dir, 'settings.json')
     writeFileSync(path, JSON.stringify({ cleanup: { provider: 'groq', model: 'llama-3.1-8b-instant' } }))

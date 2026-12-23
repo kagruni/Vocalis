@@ -249,7 +249,7 @@ describe('realtime transcription over a socket', () => {
 
   it('the Settings test opens a session and commits a second of audio', async () => {
     // Cleanup off, so only the speech service is contacted.
-    const resolver = await setup({ transcript: () => '' }, { cleanup: { enabled: false } })
+    const resolver = await setup({ transcript: () => '' }, { cleanup: { enabled: false, meetings: false } })
     const result = await resolver.test()
     expect(result.transcription).toEqual({
       ok: true,

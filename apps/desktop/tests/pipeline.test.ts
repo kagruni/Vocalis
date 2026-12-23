@@ -26,6 +26,7 @@ function setup(options: {
   live?: LiveTranscription | null
   fileDelayMs?: number
   graceMs?: number
+  cleanupOff?: boolean
 }) {
   const prompts: Prompt[] = []
   const transcriptions: { language: string; vocabulary: string[]; wavBytes: number }[] = []
@@ -54,7 +55,7 @@ function setup(options: {
       })
       return { text: options.heardByLanguage?.[request.language] ?? options.heard, language: 'en' }
     },
-    languageModel: () => model,
+    languageModel: (use) => (use === 'dictation' && options.cleanupOff ? null : model),
     streamGraceMs: options.graceMs ?? 100,
   }
   const run = (
@@ -251,6 +252,14 @@ describe('runPipeline', () => {
     await expect(
       setup({ heard: 'what is this', reply: null }).run('lens', {}, '', { mediaType: 'image/jpeg', base64: 'AAAA' }),
     ).rejects.toThrow(/needs a cleanup model/)
+  })
+
+  it('types the raw transcript with dictation cleanup off, and still runs commands', async () => {
+    const t = setup({ heard: 'shorten this', reply: 'Short.', cleanupOff: true })
+    expect((await t.run()).text.trim().toLowerCase()).toContain('shorten this')
+    expect(t.prompts).toHaveLength(0)
+    expect((await t.run('command', {}, 'A long sentence.')).text).toBe('Short.')
+    expect(t.prompts).toHaveLength(1)
   })
 
   it('refuses command mode without a model, and does not swallow its failures', async () => {

@@ -282,6 +282,12 @@ one second of audio.
 The cleanup model defaults to Claude Opus 5.5. If you would rather trade some quality for speed and
 cost, switch to Sonnet or Haiku, or to another provider, in Settings. Screen questions need a model that accepts images.
 
+On desktop, two switches decide what the model does by itself. **Clean up dictation** tidies what you
+dictate; off means the raw transcript is typed. **Use for meetings** covers notes, titles, to-dos,
+translation, speaker names and questions about meetings; off means you only get the transcript. Command
+mode, Polish, screen questions and **Build my voice profile** use the model whenever you run them. The
+phone app has one switch for all of it.
+
 Keys are entered in Settings and encrypted with the system keychain. On desktop each speech-to-text
 provider keeps its own key (switching provider does not lose the other's), with a **Get a key** link
 to the provider's console; a key saved by an older version moves to the provider in use at the next

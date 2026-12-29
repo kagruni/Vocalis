@@ -9,7 +9,7 @@ const BINDINGS: ShortcutBindings = {
   cancel: ['Escape'],
 }
 
-function setup(bindings: ShortcutBindings = BINDINGS) {
+function setup(bindings: ShortcutBindings = BINDINGS, tapOnly: string[] = []) {
   const events: string[] = []
   let time = 0
   const engine = new ShortcutEngine(
@@ -17,8 +17,10 @@ function setup(bindings: ShortcutBindings = BINDINGS) {
     {
       onActivate: (action) => events.push(`+${action}`),
       onRelease: (action) => events.push(`-${action}`),
+      onArm: (action) => events.push(`~${action}`),
       onForeignKey: (code) => events.push(`?${code}`),
     },
+    new Set(tapOnly),
     () => time,
   )
   return { engine, events, advance: (ms: number) => (time += ms) }
@@ -110,6 +112,39 @@ describe('ShortcutEngine', () => {
     advance(5 * 60_000)
     engine.keyDown('AltRight')
     expect(events).toEqual(['?ShiftLeft', '+pushToTalk'])
+  })
+
+  describe('tap-only chords', () => {
+    const meeting = () => setup({ ...BINDINGS, meetingRecorder: ['AltRight', 'ShiftRight'] }, ['meetingRecorder'])
+
+    it('activates once every key of the chord is released', () => {
+      const { engine, events } = meeting()
+      engine.keyDown('AltRight')
+      engine.keyDown('ShiftRight')
+      engine.keyUp('ShiftRight')
+      expect(events).toEqual(['+pushToTalk', '~meetingRecorder'])
+      engine.keyUp('AltRight')
+      expect(events).toEqual(['+pushToTalk', '~meetingRecorder', '-pushToTalk', '+meetingRecorder'])
+    })
+
+    it('does nothing when the modifiers were held to type a character', () => {
+      const { engine, events } = meeting()
+      engine.keyDown('AltRight')
+      engine.keyDown('ShiftRight')
+      engine.keyDown('Digit7') // a backslash on a German Mac keyboard
+      for (const code of ['Digit7', 'ShiftRight', 'AltRight']) engine.keyUp(code)
+      expect(events).not.toContain('+meetingRecorder')
+    })
+
+    it('does nothing when a key it does not track was pressed meanwhile', () => {
+      const { engine, events } = meeting()
+      engine.keyDown('ShiftRight')
+      engine.keyDown('AltRight')
+      engine.disarm()
+      engine.keyUp('ShiftRight')
+      engine.keyUp('AltRight')
+      expect(events).toEqual(['~meetingRecorder'])
+    })
   })
 
   it('applies new bindings', () => {

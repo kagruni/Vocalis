@@ -136,6 +136,23 @@ describe('ShortcutEngine', () => {
       expect(events).not.toContain('+meetingRecorder')
     })
 
+    it('does nothing when a character was typed before the chord was complete', () => {
+      const { engine, events } = meeting()
+      engine.keyDown('ShiftRight')
+      engine.keyDown('KeyA')
+      engine.keyUp('KeyA')
+      engine.keyDown('AltRight')
+      engine.keyUp('AltRight')
+      engine.keyUp('ShiftRight')
+      expect(events).not.toContain('+meetingRecorder')
+
+      engine.keyDown('AltRight')
+      engine.keyDown('ShiftRight')
+      engine.keyUp('AltRight')
+      engine.keyUp('ShiftRight')
+      expect(events.at(-1)).toBe('+meetingRecorder')
+    })
+
     it('does nothing when a key it does not track was pressed meanwhile', () => {
       const { engine, events } = meeting()
       engine.keyDown('ShiftRight')

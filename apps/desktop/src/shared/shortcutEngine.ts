@@ -33,6 +33,8 @@ export class ShortcutEngine {
   private readonly pressed = new Map<KeyCode, number>()
   private readonly active = new Set<string>()
   private armed: [string, Set<KeyCode>] | null = null
+  /** Another key was pressed since the keyboard was last untouched, so no tap-only chord counts. */
+  private interrupted = false
 
   constructor(
     bindings: ShortcutBindings,
@@ -60,6 +62,7 @@ export class ShortcutEngine {
 
   /** A key that is not tracked here went down, so a held tap-only chord was part of something else. */
   disarm(): void {
+    this.interrupted = true
     this.armed = null
   }
 
@@ -73,7 +76,8 @@ export class ShortcutEngine {
       if (time - since > STALE_KEY_MS) this.pressed.delete(key)
     }
     if (this.pressed.has(code)) return // auto-repeat
-    this.armed = null
+    if (this.pressed.size === 0) this.interrupted = false
+    if (!this.bindings.some(([action, chord]) => this.tapOnly.has(action) && chord.has(code))) this.disarm()
     this.pressed.set(code, time)
 
     const held = new Set(this.pressed.keys())
@@ -90,6 +94,7 @@ export class ShortcutEngine {
     if (match) {
       const [action] = match
       if (this.tapOnly.has(action)) {
+        if (this.interrupted) return
         this.armed = match
         this.handlers.onArm(action)
         return

@@ -24,7 +24,7 @@ export class InputService {
   constructor(
     private readonly onKey: KeyListener,
     /** A key without a known code went down. */
-    private readonly onUnknownKey: () => void = () => {},
+    private readonly onUnknownKey: () => void,
   ) {}
 
   /** Whether keystrokes are currently being observed. */

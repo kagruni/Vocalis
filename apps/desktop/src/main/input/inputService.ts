@@ -21,7 +21,11 @@ export class InputService {
   private readonly held = new Set<KeyCode>()
   private started = false
 
-  constructor(private readonly onKey: KeyListener) {}
+  constructor(
+    private readonly onKey: KeyListener,
+    /** A key without a known code went down. */
+    private readonly onUnknownKey: () => void,
+  ) {}
 
   /** Whether keystrokes are currently being observed. */
   get running(): boolean {
@@ -94,7 +98,10 @@ export class InputService {
   }
 
   private dispatch(code: KeyCode | null, down: boolean): void {
-    if (!code) return
+    if (!code) {
+      if (down) this.onUnknownKey()
+      return
+    }
     if (down) this.held.add(code)
     else this.held.delete(code)
     this.onKey(code, down)

@@ -163,6 +163,9 @@ const clipboardProbe: ClipboardProbe = {
   formats: async () => (await clipboard.read()).flatMap((item) => item.types),
 }
 
+/** Its chord is modifiers only, which are also held to type special characters. */
+const TAP_ONLY_ACTIONS = new Set<string>(['meetingRecorder'])
+
 const DICTATION_ACTIONS = new Set<string>(['pushToTalk', 'handsFree', 'commandMode', 'lens', 'pasteLast', 'cancel'])
 
 /** Vision models gain nothing from more pixels than this along the long edge. */
@@ -258,18 +261,24 @@ function main(): void {
     else if (action === 'polish') void polish(null)
     else if (action.startsWith('polish:')) void polish(action.slice('polish:'.length))
   }
-  const engine = new ShortcutEngine(bindings(), {
-    onActivate: onChord,
-    onRelease: (action) => controller.handleRelease(action),
-    onForeignKey: () => controller.handleForeignKey(),
-  })
+  const engine = new ShortcutEngine(
+    bindings(),
+    {
+      onActivate: onChord,
+      onRelease: (action) => controller.handleRelease(action),
+      // The chord may extend the dictation chord; what is held now is no longer a dictation.
+      onArm: () => controller.abandonHold(),
+      onForeignKey: () => controller.handleForeignKey(),
+    },
+    TAP_ONLY_ACTIONS,
+  )
   const onKey = (code: KeyCode, down: boolean): void => {
     if (capturingShortcut) emit(hub, 'shortcuts:key', { code, down })
-    else if (handsFreeShortcut?.swallows(code)) return
+    else if (handsFreeShortcut?.swallows(code)) engine.disarm()
     else if (down) engine.keyDown(code)
     else engine.keyUp(code)
   }
-  const input = new InputService(onKey)
+  const input = new InputService(onKey, () => engine.disarm())
   const helperPath = app.isPackaged
     ? join(process.resourcesPath, 'vocalis-helper')
     : join(app.getAppPath(), 'native', 'mac-helper', 'build', 'vocalis-helper')
@@ -726,14 +735,19 @@ function main(): void {
     pending.sweep()
   }, 24 * 60 * 60_000)
 
+  /** The shortcut and the pill leave the app in front alone: the pill shows the meeting, or why it could not start. */
   const toggleMeeting = (): void => {
     const { status } = meetings.getState()
     if (status === 'recording') void meetings.stop()
+    else if (status === 'idle') meetings.start().catch((error: unknown) => controller.showError(error))
+  }
+  /** From the menu bar, the Meetings page opens too; it also shows why a meeting could not start. */
+  const toggleMeetingFromTray = (): void => {
+    const { status } = meetings.getState()
+    if (status === 'recording') void meetings.stop()
     else if (status === 'idle') {
-      meetings.start().then(
-        () => openHub('meetings'),
-        () => openHub('meetings'), // the page shows why it could not start
-      )
+      const open = (): void => openHub('meetings')
+      meetings.start().then(open, open)
     }
   }
 
@@ -1213,7 +1227,7 @@ function main(): void {
   tray = createTray({
     openHub,
     toggleDictation,
-    toggleMeeting,
+    toggleMeeting: toggleMeetingFromTray,
     pasteLast,
     openLinks,
     undoRule: () => ruleUndo.undo(),

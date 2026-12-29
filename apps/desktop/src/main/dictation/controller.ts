@@ -274,6 +274,11 @@ export class DictationController {
     if (session && !session.locked && !session.finishing && session.holdAction) this.cancel()
   }
 
+  /** Shows a problem from outside dictation on the pill, unless a dictation is using it. */
+  showError(error: unknown): void {
+    if (!this.session) this.setError(describe(error), TIMING.messageMs)
+  }
+
   /** Starts a hands-free recording from the UI. */
   start(mode: DictationMode): void {
     if (!this.session) void this.begin(mode, null, true)
@@ -473,6 +478,11 @@ export class DictationController {
   private fail(session: Session, message: string, messageMs: number = TIMING.messageMs): void {
     this.dispose(session)
     this.deps.recorder.cancel()
+    this.setError(message, messageMs)
+  }
+
+  private setError(message: string, messageMs: number): void {
+    this.clearMessageTimer()
     this.phase = 'error'
     this.message = message
     this.deps.play('error')

@@ -11,7 +11,7 @@ const SHORTCUTS: { action: ShortcutAction; title: string; detail: string; hold?:
   { action: 'handsFree', title: 'Hands-free', detail: 'Press once to start and again to finish.' },
   { action: 'polish', title: 'Polish', detail: 'Rewrites the selected text, or the whole field, with your first polish prompt.' },
   { action: 'lens', title: 'Ask about the screen', detail: 'Hold and ask a question about what you are looking at.', hold: true },
-  { action: 'meetingRecorder', title: 'Meeting notes', detail: 'Starts taking notes for a meeting; press again to stop.' },
+  { action: 'meetingRecorder', title: 'Meeting notes', detail: 'Press and release to start taking notes for a meeting; do it again to stop.' },
   { action: 'pasteLast', title: 'Paste last transcript', detail: 'Types your most recent dictation again.' },
   {
     action: 'fetchLinks',

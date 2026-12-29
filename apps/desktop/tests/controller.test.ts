@@ -465,6 +465,19 @@ describe('DictationController', () => {
     expect(t.controller.getState().phase).toBe('listening')
   })
 
+  it('shows a problem from outside dictation for a moment, but not over a dictation', async () => {
+    const { controller } = setup()
+    controller.showError(new Error('The microphone did not start'))
+    expect(controller.getState()).toMatchObject({ phase: 'error', message: 'The microphone did not start' })
+    await vi.advanceTimersByTimeAsync(TIMING.messageMs)
+    expect(controller.getState()).toMatchObject({ phase: 'idle', message: null })
+
+    controller.start('dictation')
+    await vi.advanceTimersByTimeAsync(0)
+    controller.showError(new Error('The microphone did not start'))
+    expect(controller.getState()).toMatchObject({ phase: 'listening', message: null })
+  })
+
   it('only pastes the last transcript while idle', async () => {
     const t = setup()
     t.controller.handleActivate('pasteLast')

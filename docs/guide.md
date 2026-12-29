@@ -12,7 +12,7 @@ How each feature behaves, what it sends where, and what it does not do.
 | Command mode (hold) | Right ⌥ + Right ⌘ | Ctrl + Win + Alt |
 | Polish | ⌃ + Right ⌥ | Ctrl + Win + Shift |
 | Ask about the screen (hold) | Right ⌥ + ⌘ | not set |
-| Meeting notes on / off | Right ⌥ + Right ⇧ | Ctrl + Alt + Shift |
+| Meeting notes on / off (press and release) | Right ⌥ + Right ⇧ | Ctrl + Alt + Shift |
 | Paste last transcript | ⌃ ⌘ V | Ctrl + Shift + Alt + V |
 | Copied links | ⌥ K | Alt + K |
 | Cancel | Esc | Esc |
@@ -96,7 +96,9 @@ The Style page holds everything the app knows about how you write:
 
 ## Meetings
 
-Press **Take notes** on the Meetings page, use the shortcut, or pick it from the menu bar. With
+Press **Take notes** on the Meetings page, use the shortcut or the pill, or pick it from the menu bar.
+The shortcut and the pill leave you in the app you are in; the pill shows that notes are being taken, or
+why they could not start. With
 a provider that transcribes live and **Stream while I speak** on, the transcript appears as people talk: a grey line at the end
 shows words still being heard, and each one is replaced by the final text when the speaker pauses.
 Only speech is sent, not the silence between, so a channel nobody is talking on costs nothing. With
